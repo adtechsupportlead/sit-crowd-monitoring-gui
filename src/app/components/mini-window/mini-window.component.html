@@ -1,0 +1,18 @@
+<div class="mini-window" [style.left.px]="miniWindowX" [style.top.px]="miniWindowY">
+  <div class="mini-window-header" (mousedown)="onMiniWindowMouseDown($event)">
+    {{ camNumber }} - Live CCTV
+    <button class="close-button" (click)="closeMiniWindow()">
+      <i class="iconify" data-icon="vaadin:close-small"></i>
+    </button>
+  </div>
+  <div class="mini-window-content">
+    <div *ngIf="isLoading" class="video-container">
+      <div class="countdown">
+        Loading...
+      </div>
+    </div>
+    <div *ngIf="!isLoading" class="video-container">
+      <app-video-player [videoSrc]="videoUrl"></app-video-player>
+    </div>
+  </div>
+</div>

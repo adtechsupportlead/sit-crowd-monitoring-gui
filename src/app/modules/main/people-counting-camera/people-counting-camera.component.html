@@ -1,0 +1,203 @@
+<div class="main">
+    <ul class="cards" >
+      <li class="cards_item cards-3">
+        <div class="card">
+          <div class="card_header color-purple">Campus Heart Forum
+            <span *ngIf="camera?.ismsZoneDTOs.CampusHeartForum?.fmThreshold < camera?.ismsZoneDTOs.CampusHeartForum?.peopleCount"><img src="./../../../../../assets/gifs/exclamation.gif"></span></div>
+          <div class="card_content">
+            <div class="card_title">People Count</div>
+            <h2 class="card_text" [class.green-text]="camera?.ismsZoneDTOs.CampusHeartForum?.fmThreshold >= camera?.ismsZoneDTOs.CampusHeartForum?.peopleCount" 
+                                  [class.red-text]="camera?.ismsZoneDTOs.CampusHeartForum?.fmThreshold < camera?.ismsZoneDTOs.CampusHeartForum?.peopleCount">
+                                  {{camera?.ismsZoneDTOs.CampusHeartForum?.peopleCount}}</h2>
+          </div>
+        </div>
+      </li>
+      <li class="cards_item cards-3" >
+        <div class="card" >
+            <div class="card_header color-purple">Main Entrance
+             <span *ngIf="camera?.ismsZoneDTOs.MainEntrance?.fmThreshold < camera?.ismsZoneDTOs.MainEntrance?.peopleCount"><img src="./../../../../../assets/gifs/exclamation.gif"></span></div>
+            <div class="card_content">
+              <div class="card_title">People Count</div>
+              <h2 class="card_text" [class.green-text]="camera?.ismsZoneDTOs.MainEntrance?.fmThreshold >= camera?.ismsZoneDTOs.MainEntrance?.peopleCount" 
+                                    [class.red-text]="camera?.ismsZoneDTOs.MainEntrance?.fmThreshold < camera?.ismsZoneDTOs.MainEntrance?.peopleCount">
+                                    {{camera?.ismsZoneDTOs.MainEntrance?.peopleCount}}</h2>
+            </div>
+        </div>
+      </li>
+      <li class="cards_item cards-3">
+        <div class="card" >
+            <div class="card_header color-purple">Drop Off
+              <span *ngIf="camera?.ismsZoneDTOs.DropOff?.fmThreshold < camera?.ismsZoneDTOs.DropOff?.peopleCount"><img src="./../../../../../assets/gifs/exclamation.gif"></span></div>
+            <div class="card_content">
+              <div class="card_title">People Count</div>
+              <h2 class="card_text" [class.green-text]="camera?.ismsZoneDTOs.DropOff?.fmThreshold >= camera?.ismsZoneDTOs.DropOff?.peopleCount" 
+                                    [class.red-text]="camera?.ismsZoneDTOs.DropOff?.fmThreshold < camera?.ismsZoneDTOs.DropOff?.peopleCount">
+                                    {{camera?.ismsZoneDTOs.DropOff?.peopleCount}}</h2>
+            </div>
+        </div>
+      </li>
+    </ul>
+    <ul class="cards">
+        <li class="cards_item">
+            <ul class="cards">
+                <li class="cards_item cards-6">
+                  <div class="card">
+                    <div class="card_header light-purple-6">Holding Capacity</div>
+                    <div class="card_content">
+                      <h2 class="card_text_1">{{camera?.ismsZoneDTOs.CampusHeartForum?.capacity}}</h2>
+                    </div>
+                  </div>
+                </li>
+                <li class="cards_item cards-6">
+                  <div class="card">
+                      <div class="card_header light-purple-6">FM Defined Threshold</div>
+                      <div class="card_content">
+                        <h2 class="card_text_1">{{camera?.ismsZoneDTOs.CampusHeartForum?.fmThreshold}}</h2>
+                      </div>
+                  </div>
+                </li>
+            </ul>    
+        </li>
+        <li class="cards_item">
+            <ul class="cards">
+                <li class="cards_item cards-6">
+                  <div class="card">
+                    <div class="card_header light-purple-6">Holding Capacity</div>
+                    <div class="card_content">
+                      <h2 class="card_text_1">{{camera?.ismsZoneDTOs.MainEntrance?.capacity}}</h2>
+                    </div>
+                  </div>
+                </li>
+                <li class="cards_item cards-6">
+                  <div class="card">
+                      <div class="card_header light-purple-6">FM Defined Threshold</div>
+                      <div class="card_content">
+                        <h2 class="card_text_1">{{camera?.ismsZoneDTOs.MainEntrance?.fmThreshold}}</h2>
+                      </div>
+                  </div>
+                </li>
+            </ul>    
+        </li>
+        <li class="cards_item">
+            <ul class="cards">
+                <li class="cards_item cards-6">
+                  <div class="card">
+                    <div class="card_header light-purple-6">Holding Capacity</div>
+                    <div class="card_content">
+                      <h2 class="card_text_1">{{camera?.ismsZoneDTOs.DropOff?.capacity}}</h2>
+                    </div>
+                  </div>
+                </li>
+                <li class="cards_item cards-6">
+                  <div class="card">
+                      <div class="card_header light-purple-6">FM Defined Threshold</div>
+                      <div class="card_content">
+                        <h2 class="card_text_1">{{camera?.ismsZoneDTOs.DropOff?.fmThreshold}}</h2>
+                      </div>
+                  </div>
+                </li>
+            </ul>    
+        </li>
+    </ul>    
+    <ul class="cards">
+        <li class="cards_item cards-3">
+          <div class="card">
+            <div class="card_header light-purple">
+              <p>Campus Heart Forum</p>
+              <i class='bx bx-cctv'></i>
+            </div>
+            <div class="card_content">
+              <img [src]="imageUrlWest" *ngIf="imageUrlWest" alt="Camera feed">
+            </div>
+            <div class="button-groups">
+              <div class="buttons">
+                <button nz-button
+                  [ngClass]="{ 'active': activeButtonWest === 'Camera-01' }"
+                  (click)="setActiveButtonWest('Camera-01')">Camera-01</button>
+                <button nz-button
+                  [ngClass]="{ 'active': activeButtonWest === 'Camera-02' }"
+                  (click)="setActiveButtonWest('Camera-02')">Camera-02</button>
+                <button nz-button
+                  [ngClass]="{ 'active': activeButtonWest === 'Camera-03' }"
+                  (click)="setActiveButtonWest('Camera-03')">Camera-03</button>
+              </div>
+              <div class="buttons">
+                <button nz-button
+                  [ngClass]="{ 'active': activeButtonWest === 'Camera-04' }"
+                  (click)="setActiveButtonWest('Camera-04')">Camera-04</button>
+                <button nz-button
+                  [ngClass]="{ 'active': activeButtonWest === 'Camera-05' }"
+                  (click)="setActiveButtonWest('Camera-05')">Camera-05</button>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="cards_item cards-3">
+          <div class="card">
+              <div class="card_header light-purple">
+                <p>Main Entrance</p>
+                <i class='bx bx-cctv'></i>
+              </div>
+              <div class="card_content">
+                <img [src]="imageUrlMain" *ngIf="imageUrlMain" alt="Camera feed">
+              </div>
+              <div class="button-groups">
+                <div class="buttons2">
+                  <button nz-button
+                  [ngClass]="{ 'active': activeButtonMain === 'E1-L1-COM-C38' }"
+                  (click)="setActiveButtonMain('E1-L1-COM-C38')">COM-C38</button>
+                  <button nz-button
+                    [ngClass]="{ 'active': activeButtonMain === 'E1-L1-COM-C40' }"
+                    (click)="setActiveButtonMain('E1-L1-COM-C40')">COM-C40</button>
+                </div>
+              </div>
+          </div>
+        </li>
+        <li class="cards_item cards-3">
+          <div class="card">
+              <div class="card_header light-purple">
+                <p>Drop Off</p>
+                <i class='bx bx-cctv'></i>
+              </div>
+              <div class="card_content">
+                <img [src]="imageUrlDrop" *ngIf="imageUrlDrop" alt="Camera feed">
+              </div>
+              <div class="button-groups">
+                <div class="buttons">
+                  <button nz-button
+                  [ngClass]="{ 'active': activeButtonDrop === 'E6-L1-COM-C4' }"
+                  (click)="setActiveButtonDrop('E6-L1-COM-C4')">COM-C4</button>
+                <button nz-button
+                  [ngClass]="{ 'active': activeButtonDrop === 'E6-L1-COM-C42' }"
+                  (click)="setActiveButtonDrop('E6-L1-COM-C42')">COM-C42</button>
+                <button nz-button
+                  [ngClass]="{ 'active': activeButtonDrop === 'E6-L1-COM-C5' }"
+                  (click)="setActiveButtonDrop('E6-L1-COM-C5')">COM-C5</button>
+                  <button nz-button
+                  [ngClass]="{ 'active': activeButtonDrop === 'E6-L1-COM-C43' }"
+                  (click)="setActiveButtonDrop('E6-L1-COM-C43')">COM-C43</button>
+                </div>
+                <div class="buttons">
+                  <button nz-button
+                  [ngClass]="{ 'active': activeButtonDrop === 'E6-L1-COM-C10' }"
+                  (click)="setActiveButtonDrop('E6-L1-COM-C10')">COM-C10</button>
+                <button nz-button
+                  [ngClass]="{ 'active': activeButtonDrop === 'E6-L1-COM-C20' }"
+                  (click)="setActiveButtonDrop('E6-L1-COM-C20')">COM-C20</button>
+                <button nz-button
+                  [ngClass]="{ 'active': activeButtonDrop === 'E6-L1-COM-C19' }"
+                  (click)="setActiveButtonDrop('E6-L1-COM-C19')">COM-C19</button>
+                </div>
+                
+              </div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="text">Last Updated:  {{fifteenMinutesEarlier | date : 'dd MMMM YYYY 	hh:mm aa'}} </div>
+      
+</div>
+
+  
+ 
+

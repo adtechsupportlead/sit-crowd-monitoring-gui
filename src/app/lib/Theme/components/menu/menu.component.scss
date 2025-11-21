@@ -1,0 +1,31 @@
+.ngx-menu {
+   margin-top: 3rem;
+}
+
+.gg-menu {
+  padding-left: 0.85rem;
+  color: #fff;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+}
+
+.ngx-menu-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.75rem;
+}
+
+.on-compact {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  padding: 0rem;
+
+  .gg-menu {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    padding-left: 0rem;
+  }
+}

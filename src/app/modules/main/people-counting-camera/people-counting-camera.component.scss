@@ -1,0 +1,200 @@
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 50%;
+  }
+  .cards_item {
+    display: flex;
+    width: 33.3333%;
+  }
+  .card {
+    background: #FFFFFF;
+    box-shadow: 0px 0.25rem 0.5rem rgba(63, 81, 181, 0.24);
+    border-radius: 0px 0px 0.3125rem 0.3125rem;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    width: 100%;
+  }
+  .card_content {
+    padding: 1rem;
+    text-align: center;
+    zoom: 88%;
+  
+    & img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .card_title {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: #27251F;
+  }
+  .card_text {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 6rem;
+    color: #C2185B;
+    // padding: 4rem 0rem 2rem 0rem;
+  }
+  
+  .card_text_1 {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 4rem;
+    // padding: 2rem 0rem 1rem 0rem;
+    color: #3F51B5;
+  }
+  
+    
+
+  .cards-3 {
+    padding: 0.5rem;
+  }
+  .cards-6 {
+    width: 50%;
+    padding: 0.5rem;
+  }
+  .color-purple {
+    background-color: #3F51B5;
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1rem;
+    height: 2rem;
+    color: #FFFFFF;
+    padding: 0.25rem 0rem 0.5rem 0.5rem;
+    display: flex; 
+    align-content: space-between;
+    position: relative;
+    overflow:visible;
+    
+     & img {
+        height: 3.5rem;
+        width: 3.5rem;
+        border-radius: 50%;
+        right: -0.75rem;
+        top: -0.75rem;
+        position: absolute;
+        z-index: 999 !important;
+        filter: drop-shadow(0px 0px 0.25rem rgba(194, 24, 91, 0.12));
+    }
+  }
+  
+  .light-purple-6 {
+    background: #C5CAE9;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1A237E;
+    text-align: center;
+    padding: 0.25rem 0rem 0.25rem 0rem;
+  }
+  .light-purple {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background: #C5CAE9;
+    height: 2rem;
+  
+    & p {
+      font-family: 'Roboto';
+      font-style: normal;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1A237E;
+      padding: 0.25rem 0.5rem;
+    }
+    & i {
+      font-family: 'Roboto';
+      font-style: normal;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1A237E;
+      padding: 0.5rem;
+    }
+  }
+
+  .button-groups {
+    padding: 0rem 1rem 0.5rem 1rem;
+    width: 100%;
+     
+    .buttons {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap:5px; 
+      margin-bottom: 0.5rem;
+      button {
+        width: 30%;
+        height: 2rem;
+        border-radius: 0.3125rem;
+        background-color: #C5CAE9;
+        color: #3F51B5;
+        font-family: 'IBM Plex Sans';
+        font-weight: 500;
+        font-size: 0.875rem;
+        border: none;
+        text-align: center;
+      }
+
+      .active {
+        background-color: #3F51B5;
+        color: #ffffff;
+      }
+    }
+    .buttons2 {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap:5px; 
+      margin-bottom: 0.5rem;
+      button {
+        width: 47%;
+        height: 2rem;
+        border-radius: 0.3125rem;
+        background-color: #C5CAE9;
+        color: #3F51B5;
+        font-family: 'IBM Plex Sans';
+        font-weight: 500;
+        font-size: 0.875rem;
+        border: none;
+        text-align: center;
+      }
+
+      .active {
+        background-color: #3F51B5;
+        color: #ffffff;
+      }
+    }
+  }
+
+  .text {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.9375rem;
+    color: #3F51B5;
+    text-align: right;
+    margin-right: 0.6rem;
+  }
+
+  .green-text {
+    color: #60BD68; 
+  }
+  
+  .red-text {
+    color: rgba(199, 12, 12, 1); 
+  }
+  

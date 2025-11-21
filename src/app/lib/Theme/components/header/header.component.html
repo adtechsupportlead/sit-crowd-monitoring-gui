@@ -1,0 +1,31 @@
+<nz-header>
+    <div class="app-header">
+        <div>
+            <!-- <span class="header-trigger" (click)="collapseSidebar()">
+                <i class="trigger" nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"></i>
+            </span> -->
+            <span class="title">Dashboard for Crowd Monitoring</span>
+        </div>
+
+        <div class="header-right">
+            <!-- <span class="title">LAST UPDATE:  </span> -->
+            <span class="title"> {{(now$ | async) | date : 'dd MMMM YYYY 	hh:mm aa'}}</span>
+            <nz-divider nzType="vertical"></nz-divider>
+            <span class="bell-icon" nz-icon nzType="bell" nzTheme="outline" (click)="navigateToAlarmPage()"></span>
+            <span class="notify" (click)="navigateToAlarmPage()">
+                {{alarmCount}}
+            </span>
+            <span class="user-name" nz-dropdown nzTrigger="click" [nzDropdownMenu]="profileContext">
+                {{userName}}
+            </span>
+            <nz-avatar nzText="A" nz-dropdown nzTrigger="click" [nzDropdownMenu]="profileContext"></nz-avatar>
+        </div>
+    </div>
+</nz-header>
+
+<nz-dropdown-menu #profileContext="nzDropdownMenu">
+    <ul nz-menu class="profile-context">
+        <li nz-menu-item><i nz-icon nzType="user" nzTheme="outline"></i> <span>Profile</span></li>
+        <li nz-menu-item (click)="navToIconics()"><i nz-icon nzType="logout" nzTheme="outline"></i> <span>Logout</span></li>
+    </ul>
+</nz-dropdown-menu>

@@ -1,0 +1,338 @@
+<div class="container">
+    <div class="title-container" >
+        <p class="page-title"><b>Campus Heart</b></p>
+            <div class="color-code">
+                <div class="color-content">
+                    <div class="square" style="background: #58A55C;"></div>
+                    <div class="color-text">0-25% Not Crowded</div>
+                </div>
+               <div class="color-content">
+                    <div class="square" style="background: #F8BC33;"></div>
+                    <div class="color-text">25-50% Some Crowded</div>
+                </div>
+                <div class="color-content">
+                    <div class="square" style="background: #FF6D01;"></div>
+                    <div class="color-text">50-75% Crowded</div>
+                </div>
+                <div class="color-content" >
+                    <div class="square" style="background: #E24C1A;"></div>
+                    <div class="color-text">75% Max</div>
+                </div>
+                <div class="color-content" >
+                    <div class="square" style="background: #000000;"></div>
+                    <div class="color-text">No Data</div>
+                </div>
+                <div class="color-content">
+                    <div class="square" style="background: #EAEBF0;"></div>
+                    <div class="color-text">NA</div>
+                </div>
+
+    
+    
+        </div>
+    </div>
+
+    <div class="card-deck"> 
+  
+        <div class="card">
+            <div class="chart1">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5>Library<br>(Block W1, Level 5)</h5>
+                    <span (click)="downloadChart(1,'Library')" style="cursor: pointer;">
+                        <i class="iconify" data-icon="akar-icons:download"></i>
+                    </span>
+                </div>
+                <div class="page">
+                    <div class="page-content" >
+                        <nz-spin nzTip="Loading..." [nzSpinning]="loader"> 
+                        <div class="charts-container1" #chartRef>
+                            <apx-chart
+                                [series]="chartOptions1.series"
+                                [chart]="chartOptions1.chart"
+                                [xaxis]="chartOptions1.xaxis"
+                                [legend]="chartOptions1.legend"
+                                [tooltip]="chartOptions1.tooltip"
+                                [dataLabels]="chartOptions1.dataLabels"
+                                [plotOptions]="chartOptions1.plotOptions"
+                                [stroke]="chartOptions1.stroke"
+                            ></apx-chart>
+                        </div>    
+                    </nz-spin>
+                    </div>
+                </div>
+                <div>
+
+                    <div class="base-content">
+                        <p class="text" *ngIf="libraryCapacity">Holding Capacity</p>
+                        <p class="number">{{libraryCapacity}}</p>
+                    </div>
+                    <h1>LAST UPDATED : {{nowHour | date : 'dd MMMM YYYY 	hh:mm aa'}}</h1>
+                </div>   
+            </div>
+          </div> 
+        </div>
+
+        <div class="card">
+            <div class="chart2">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5>Food Court 1<br>(Block W3, Level 2)</h5>
+                    <span (click)="downloadChart(2,'Food Court 1')" style="cursor: pointer;">
+                        <i class="iconify" data-icon="akar-icons:download"></i>
+                    </span>
+                </div>
+                <div class="page">
+                    <div class="page-content" >
+                        <div class="charts-container2" #chartRef>
+                            <apx-chart
+                            [series]="chartOptions2.series"
+                            [chart]="chartOptions2.chart"
+                            [xaxis]="chartOptions2.xaxis"
+                            [legend]="chartOptions2.legend"
+                            [tooltip]="chartOptions2.tooltip"
+                            [dataLabels]="chartOptions2.dataLabels"
+                            [plotOptions]="chartOptions2.plotOptions"
+                            [stroke]="chartOptions2.stroke"
+                            ></apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div>
+
+                    <div class="base-content">
+                        <p class="text" *ngIf="foodCourtCapacity">Holding Capacity</p>
+                        <p class="number">{{foodCourtCapacity}}</p>
+                    </div>
+                    <h1>LAST UPDATED : {{nowHour | date : 'dd MMMM YYYY 	hh:mm aa'}}</h1>
+                </div>   
+            </div> 
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="chart3">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5>Event Hall Corridor<br>(Block W1, Level 3)</h5>
+                    <span (click)="downloadChart(3,'Event Hall Corridor')" style="cursor: pointer;">
+                        <i class="iconify" data-icon="akar-icons:download"></i>
+                    </span>
+                </div>
+                <div class="page">
+                    <div class="page-content" >
+                        <div class="charts-container3" #chartRef>
+                            <apx-chart
+                            [series]="chartOptions3.series"
+                            [chart]="chartOptions3.chart"
+                            [xaxis]="chartOptions3.xaxis"
+                            [legend]="chartOptions3.legend"
+                            [tooltip]="chartOptions3.tooltip"
+                            [dataLabels]="chartOptions3.dataLabels"
+                            [plotOptions]="chartOptions3.plotOptions"
+                            [stroke]="chartOptions3.stroke"
+                            ></apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div>
+
+                    <div class="base-content">
+                        <p class="text" *ngIf="eventHallCorridorCapacity">Holding Capacity</p>
+                        <p class="number">{{eventHallCorridorCapacity}}</p>
+                    </div>
+                    <h1>LAST UPDATED : {{nowHour | date : 'dd MMMM YYYY 	hh:mm aa'}}</h1>
+                </div>   
+            </div> 
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="chart4">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5>W5 Corridor-1<br>(Block W5, Level 2)</h5>
+                    <span (click)="downloadChart(4, 'W5 Corridor-1')" style="cursor: pointer;">
+                        <i class="iconify" data-icon="akar-icons:download"></i>
+                    </span>
+                </div>
+                <div class="page">
+                    <div class="page-content" >
+                        <div class="charts-container4" #chartRef>
+                            <apx-chart
+                            [series]="chartOptions4.series"
+                            [chart]="chartOptions4.chart"
+                            [xaxis]="chartOptions4.xaxis"
+                            [legend]="chartOptions4.legend"
+                            [tooltip]="chartOptions4.tooltip"
+                            [dataLabels]="chartOptions4.dataLabels"
+                            [plotOptions]="chartOptions4.plotOptions"
+                            [stroke]="chartOptions4.stroke"
+                            ></apx-chart>
+                    </div>
+                </div>
+            </div> 
+            <div>
+                <div class="base-content">
+                    <p class="text" *ngIf="w5CorridorOneCapacity">Holding Capacity</p>
+                    <p class="number">{{w5CorridorOneCapacity}}</p>
+                </div>
+                <h1>LAST UPDATED : {{nowHour | date : 'dd MMMM YYYY 	hh:mm aa'}}</h1>
+            </div>   
+        </div>
+        </div>
+        </div>
+    </div>
+    
+    <div class="card-deck"> 
+        <div class="card">
+            <div class="chart5">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5>W5 Corridor-2<br>(Block W5, Level 2)</h5>
+                    <span (click)="downloadChart(5,'W5 Corridor-2')" style="cursor: pointer;">
+                        <i class="iconify" data-icon="akar-icons:download"></i>
+                    </span>
+                </div>
+                <div class="page">
+                    <div class="page-content" >
+                        <div class="charts-container5" #chartRef>
+                            <apx-chart
+                            [series]="chartOptions5.series"
+                            [chart]="chartOptions5.chart"
+                            [xaxis]="chartOptions5.xaxis"
+                            [legend]="chartOptions5.legend"
+                            [tooltip]="chartOptions5.tooltip"
+                            [dataLabels]="chartOptions5.dataLabels"
+                            [plotOptions]="chartOptions5.plotOptions"
+                            [stroke]="chartOptions5.stroke"
+                            ></apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div>
+
+                    <div class="base-content">
+                        <p class="text" *ngIf="w5CorridorTwoCapacity">Holding Capacity</p>
+                        <p class="number">{{w5CorridorTwoCapacity}}</p>
+                    </div>
+                    <h1>LAST UPDATED : {{nowHour | date : 'dd MMMM YYYY 	hh:mm aa'}}</h1>
+                </div>   
+            </div>
+            </div> 
+        </div>
+
+        <div class="card">
+            <div class="chart6">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5>Students Activities Center<br>(Block W3, Level 2)</h5>
+                    <span (click)="downloadChart(6, 'Students Activities Center')" style="cursor: pointer;">
+                        <i class="iconify" data-icon="akar-icons:download"></i>
+                    </span>
+                </div>
+                <div class="page">
+                    <div class="page-content" >
+                        <div class="charts-container6" #chartRef>
+                            <apx-chart
+                            [series]="chartOptions6.series"
+                            [chart]="chartOptions6.chart"
+                            [xaxis]="chartOptions6.xaxis"
+                            [legend]="chartOptions6.legend"
+                            [tooltip]="chartOptions6.tooltip"
+                            [dataLabels]="chartOptions6.dataLabels"
+                            [plotOptions]="chartOptions6.plotOptions"
+                            [stroke]="chartOptions6.stroke"
+                            ></apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div>
+
+                    <div class="base-content">
+                        <p class="text" *ngIf="studentCenterCapacity">Holding Capacity</p>
+                        <p class="number">{{studentCenterCapacity}}</p>
+                    </div>
+                    <h1>LAST UPDATED : {{nowHour | date : 'dd MMMM YYYY 	hh:mm aa'}}</h1>
+                </div>   
+            </div> 
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="chart7">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5>Event Hall<br>(Block W1, Level 3)</h5>
+                    <span (click)="downloadChart(7, 'Event Hall')" style="cursor: pointer;">
+                        <i class="iconify" data-icon="akar-icons:download"></i>
+                    </span>
+                </div>
+                <div class="page">
+                    <div class="page-content" >
+                        <div class="charts-container7" #chartRef>
+                            <apx-chart
+                            [series]="chartOptions7.series"
+                            [chart]="chartOptions7.chart"
+                            [xaxis]="chartOptions7.xaxis"
+                            [legend]="chartOptions7.legend"
+                            [tooltip]="chartOptions7.tooltip"
+                            [dataLabels]="chartOptions7.dataLabels"
+                            [plotOptions]="chartOptions7.plotOptions"
+                            [stroke]="chartOptions7.stroke"
+                            ></apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div>
+
+                    <div class="base-content">
+                        <p class="text" *ngIf="eventHallCapacity">Holding Capacity</p>
+                        <p class="number">{{eventHallCapacity}}</p>
+                    </div>
+                    <h1>LAST UPDATED : {{nowHour | date : 'dd MMMM YYYY 	hh:mm aa'}}</h1>
+                </div>   
+            </div> 
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="chart8">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5>Visitor & Student Service Center<br>(Block W1, Level 1)</h5>
+                    <span (click)="downloadChart(8, 'Visitor & Student Service Center')" style="cursor: pointer;">
+                        <i class="iconify" data-icon="akar-icons:download"></i>
+                    </span>
+                </div>
+                <div class="page">
+                    <div class="page-content" >
+                        <div class="charts-container8" #chartRef>
+                            <apx-chart
+                            [series]="chartOptions8.series"
+                            [chart]="chartOptions8.chart"
+                            [xaxis]="chartOptions8.xaxis"
+                            [legend]="chartOptions8.legend"
+                            [tooltip]="chartOptions8.tooltip"
+                            [dataLabels]="chartOptions8.dataLabels"
+                            [plotOptions]="chartOptions8.plotOptions"
+                            [stroke]="chartOptions8.stroke"
+                            ></apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div>
+
+                    <div class="base-content">
+                        <p class="text" *ngIf="vistorsCapacity">Holding Capacity</p>
+                        <p class="number">{{vistorsCapacity}}</p>
+                    </div>
+                    <h1>LAST UPDATED : {{nowHour | date : 'dd MMMM YYYY 	hh:mm aa'}}</h1>
+                </div>   
+            </div>
+         </div> 
+        </div>
+
+    </div>
+</div>
+  

@@ -1,0 +1,23 @@
+<nz-layout class="app-layout">
+
+  <nz-sider class="menu-sidebar" nzCollapsible nzWidth="13.4375rem"  [(nzCollapsed)]="isCollapsed" [nzTrigger]="null">
+    <div [class.on-collapse]="isCollapsed">
+      <div class="sidebar-logo" >
+        <img src="./../../../../../assets/image/logo.svg">
+      </div>
+    
+      <ng-content select="ngx-menu"></ng-content>
+
+    </div>
+  </nz-sider>
+
+  <nz-layout>
+    <ngx-header [(isCollapsed)]="isCollapsed" fixed></ngx-header>
+    <nz-content>
+      <div class="inner-content">
+        <ng-content select="router-outlet"></ng-content>
+      </div>
+    </nz-content>
+  </nz-layout>
+
+</nz-layout>

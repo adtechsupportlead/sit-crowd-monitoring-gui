@@ -1,0 +1,520 @@
+nz-card {
+    font-size: 0.875rem;
+    padding: 0rem 3rem 2rem 3rem;
+    border: none; 
+    box-shadow: 0px 0.25rem 0.5rem rgba(63, 81, 181, 0.24);
+    border-radius: 0.125rem;
+
+    .container {
+        width: 75%;
+        max-width:none;
+        position: relative;
+        left: 10rem;
+        .row {
+             
+            .col-10 {
+                // display:flex ; 
+                // flex-direction:row;
+
+                label {
+                    display: inline-flex;
+                    flex-direction: row-reverse;
+                    margin-right: 2rem;
+                }
+
+                .picker {
+                    display:flex ; 
+                    flex-direction:row;
+                    padding-left: 0.5rem;
+                    margin-top: 2rem;
+                    nz-date-picker {
+                        height: 1.5rem;
+                        width: 6.5rem;
+                    }
+                }
+
+                nz-select {
+                    width: 50%;
+                }
+            }
+           
+        }
+  
+
+        .button-groups {
+            margin-top: 1rem;
+            [nz-button] {
+                margin-right: 1rem;
+                width: 30%;
+                background-color:#3F51B5;
+                color: #fff;
+                border-radius: 0.1875rem;
+            }
+            button{
+                height: fit-content;
+                padding: 0.25rem 0.9375rem;
+                font-size: 0.875rem;
+            }
+        }
+    }
+}
+
+.pdf-container {
+    margin: 0 auto; 
+    padding: 1.25rem; 
+
+  .header {
+   display: flex;
+   width: 100%;
+   justify-content: center;
+
+  .logo-container{
+    padding: 0.625rem;
+    border-bottom: 0.125rem solid #3F51B5;
+
+    img {
+        height: 1.5in;
+        max-width: 100%; 
+      }
+  }
+  
+  .content-container{
+    margin-top: 2.1875rem;
+    padding: 0.625rem;
+    border-bottom: 0.125rem solid #3F51B5;
+    h5{
+        color: #990000;
+    }
+    .report-number {
+        margin-top: 0.625rem;
+        text-align: right;
+      }
+  }
+  }
+
+  .content {
+    .generatedTime {
+        margin-top: 1.25rem; 
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+
+            th {
+                background-color:#d6d7df;
+                border: 0.0625rem solid #d6d7df;
+                padding: 0.5rem; 
+              }
+              
+              tr {
+                border: 0.0625rem solid #d6d7df; 
+                padding: 0.5rem; 
+              }
+          }
+      }
+
+      .Chart-table {
+        margin-top: 1.875rem; 
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+
+            th {
+                background-color:#d6d7df;
+                border: 0.0625rem solid #d6d7df;
+                padding: 0.5rem; 
+              }
+              
+              tr {
+                border: 0.0625rem solid #d6d7df; 
+                padding: 0.5rem; 
+              }
+          }
+      }
+
+      .chart-count{
+        margin-top:1.875rem;
+
+        .page {
+            padding: 1rem;
+            width: 100%;
+        }
+
+        .no-data{
+           padding-top: 2rem;
+           h1 {
+            font-family: 'Roboto';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 1.25rem;
+            color: #6c757d;
+            text-align: center;
+            padding: 0.5rem 1rem 0rem 1rem;
+           }
+        }
+      }
+  }
+}
+
+    .color-code {
+        display: flex;
+        flex-direction: row;
+        padding-left: 0.3rem;
+        margin-left: 25rem;
+        //flex: 9;
+        //margin-bottom: 1rem;
+        //justify-content: flex-start;
+       // padding-right: 0.1rem;
+      
+         & .color-content {
+          display: flex;
+          flex-direction: row;
+          padding-right: 1rem;
+          align-items: center;
+          // width: 16.66%;
+      
+          & .square {
+           width: 1rem;
+           height: 1rem;
+           margin-right: 0.25rem;
+           border: solid 0.01rem black;
+          //  flex: 1;
+         }
+      
+         & .color-text {
+           font-family: 'IBM Plex Sans';
+           font-style: normal;
+           font-weight: 400;
+           font-size: 1rem;
+           color: #27251F;
+           flex: 5;
+         }
+       }
+      
+       & .color-content1 {
+         display: flex;
+         flex-direction: row;
+         padding-right: 0.3rem;
+         margin-top: 0.5rem;
+         width: 33.33%;
+         //width: 50%;
+      
+         & .square {
+          width: 0.85rem;
+          height: 0.85rem;
+          margin-right: 0.25rem;
+          flex: 1;
+        }
+      
+        & .color-text {
+          font-family: 'IBM Plex Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-size: 0.6rem;
+          color: #27251F;
+          flex: 5;
+        }
+      }
+      }
+
+input[type='radio']{  
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+hr{
+    border-top: 0.0625rem solid;
+}
+
+::ng-deep .apexcharts-text tspan {
+    font-size: 0.8rem !important;
+}
+
+::ng-deep apx-chart > div {    
+    display: flex;
+    justify-content: center;
+}
+
+::ng-deep .ant-select{
+    font-size: 0.875rem;
+    height: 2.5rem;
+    //padding: 0.5rem;
+    display: flex;
+    align-items: center;
+  }
+  
+  ::ng-deep .ant-select-dropdown {
+    font-size: 0.875rem;
+  }
+
+::ng-deep .ant-card-body{
+    padding: 1.5rem;
+}
+
+::ng-deep .ant-radio-wrapper {
+    font-size: 1.75rem;
+}
+
+::ng-deep .ant-modal-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 0.0625rem solid #f0f0f0;
+    border-radius: 0.125rem 0.125rem 0 0;
+}
+
+::ng-deep .ant-modal-title {
+    font-size: 1rem;
+    line-height: 1.375rem;
+    word-wrap: break-word;
+    text-align: center;
+}
+select, select:focus, select:active { 
+    outline: none; /* Remove default outline */
+    border: 0.0625rem solid gray;
+    border-radius: 0.4rem;
+}
+
+select{
+    -webkit-appearance: none; /* Remove default styling in WebKit browsers */
+    -moz-appearance: none; /* Remove default styling in Firefox */
+    appearance: none; /* Remove default styling in other browsers */
+    background:  url('dropdown-arrow-svgrepo-com.svg') no-repeat right 0.5rem center; /* Custom dropdown icon */
+    background-size: 2rem; /* Adjust size of the custom dropdown icon */
+    height: 1.732rem;
+    padding-left: 1rem;
+    padding-right: 2.5rem;
+}
+
+
+.button_container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.radio_container{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+input[type='radio']{  
+    width: 1.5rem;
+    height: 1.5rem;
+}
+.radio_lable{
+    font-size: 0.875rem;
+}
+
+::ng-deep .apexcharts-toolbar {
+    display: none !important;
+}
+
+
+
+// Below styles are for calcender
+::ng-deep .cdk-overlay-pane {
+    font-size: 0.875rem !important;
+}
+
+::ng-deep .ant-popover-inner {
+    background-color: #fff;
+    background-clip: padding-box;
+    border-radius: 0.125rem;
+    box-shadow: 0 0.1875rem 0.375rem -0.25rem rgba(0, 0, 0, 0.12), 0 0.375rem 1rem 0 rgba(0, 0, 0, 0.08), 0 0.5625rem 1.75rem 0.5rem rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.15) \9;
+}
+
+::ng-deep .ant-popover-arrow {
+    width: 1rem;
+    height: 1rem;
+}
+
+::ng-deep .ant-picker-dropdown {    
+    font-size: 1rem;
+}
+
+::ng-deep .ant-picker-panel-container {
+    border-radius: 0.125rem;
+    box-shadow: 0 0.1875rem 0.375rem -0.25rem rgba(0, 0, 0, 0.12), 0 0.375rem 1rem 0 rgba(0, 0, 0, 0.08), 0 0.5625rem 1.75rem 0.5rem rgba(0, 0, 0, 0.05);    transition: margin 0.3s;
+}
+
+::ng-deep .ant-picker-footer {
+    line-height: 2.5rem;
+}
+
+::ng-deep .ant-picker-date-panel ::ng-deep .ant-picker-body {
+        padding: 0.5rem 0.75rem;
+    }
+
+::ng-deep nz-date-picker {
+        height: 1.5rem !important;
+        width: 1.5rem !important;
+    }
+
+::ng-deep .ant-picker-inline ::ng-deep .ant-picker-dropdown {
+   right: 15rem;
+}
+
+::ng-deep .ant-picker-decade-panel, ::ng-deep .ant-picker-year-panel, ::ng-deep .ant-picker-quarter-panel, ::ng-deep .ant-picker-month-panel, ::ng-deep .ant-picker-week-panel, ::ng-deep .ant-picker-date-panel, ::ng-deep .ant-picker-time-panel {
+    display: flex;
+    flex-direction: column;
+    width: 17.5rem;
+}
+
+::ng-deep .ant-picker-date-panel ::ng-deep .ant-picker-content {
+    width: 15.75rem !important;
+}
+
+::ng-deep .ant-picker-content th {
+    width: 2.25rem;
+    height: 1.875rem;
+    color: rgba(0, 0, 0, 0.85);
+    line-height: 1.875rem;
+}
+
+::ng-deep .ant-picker-content th, ::ng-deep.ant-picker-content td {
+    min-width: 1.5rem !important;
+    max-width: 1.5rem;
+}
+
+::ng-deep .ant-picker-content th, ::ng-deep.ant-picker-content td {   
+    min-width: 1.5rem;
+    max-width: 1.5rem;
+    width: 1.5rem;
+}
+
+::ng-deep .ant-picker-cell {    
+    padding: 0.1875rem 0;
+}
+
+::ng-deep .ant-picker-cell ::ng-deep .ant-picker-cell-inner {
+    min-width: fit-content;
+    height: 1.5rem;
+    line-height: 1.5rem;
+    border-radius: 0.125rem;
+   
+}
+
+::ng-deep .ant-picker-date-panel {
+    width: 17.5rem !important;
+}
+
+::ng-deep .ant-picker-month-panel {
+    width: 17.5rem !important;
+}
+
+::ng-deep .ant-picker-year-panel {
+    width: 17.5rem !important;
+}
+
+.ant-picker-header {
+    padding: 0 0.5rem;   
+    border-bottom: 0.0625rem solid #f0f0f0;
+    height: 4rem;
+    /* display: flex; */
+    align-items: center;
+    justify-content: center;
+}
+
+::ng-deep .ant-picker-content th, ::ng-deep .ant-picker-content td {
+    min-width: 1.5rem;
+    max-width: 1.5rem;
+}
+
+::ng-deep .ant-picker-cell::before {
+    height: 1.5rem;
+}
+
+::ng-deep .ant-picker-cell ::ng-deep .ant-picker-cell-inner {
+    min-width: 1.5rem;    
+}
+
+::ng-deep .ant-picker-header {
+    padding: 0 0.5rem;
+    border-bottom: 0.0625rem solid #f0f0f0;
+    height: 3rem;
+    justify-content: center;
+    align-items: center;
+}
+
+::ng-deep .ant-picker-header > button {
+    min-width: 1.6em;
+    font-size: 0.875rem;
+}
+
+::ng-deep .ant-picker-header button {
+    line-height: 2.5rem;
+}
+
+::ng-deep .ant-picker-prev-icon, ::ng-deep .ant-picker-next-icon, ::ng-deep .ant-picker-super-prev-icon, ::ng-deep .ant-picker-super-next-icon {
+    width: 0.4375rem;
+    height: 0.4375rem;
+}
+
+::ng-deep .ant-picker-prev-icon::before, ::ng-deep .ant-picker-next-icon::before, ::ng-deep .ant-picker-super-prev-icon::before, ::ng-deep .ant-picker-super-next-icon::before {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-width: 0.09375rem 0 0 0.09375rem;
+}
+
+::ng-deep .ant-picker-super-prev-icon::after, ::ng-deep .ant-picker-super-next-icon::after {
+
+    top: 0.25rem;
+    left: 0.25rem;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-width: 0.09375rem 0 0 0.09375rem;
+    content: '';
+}
+
+table {
+    border-spacing: 0.125rem !important;
+}
+
+// ::ng-deep .cdk-overlay-container {
+//     left: 31rem;
+// }
+
+//Calcender styles end here
+
+
+
+
+//calender selector starts here
+::ng-deep .ant-picker{
+    width: 10rem !important;
+    font-size: 0.875rem;
+    line-height: 1.5715;
+    padding: 0.25rem 0.6875rem 0.25rem;
+    border: 0.0625rem solid #d9d9d9;
+    border-radius: 0.125rem;
+}
+
+::ng-deep .ant-picker-input > input {
+    padding: 0.25rem 0.6875rem;
+    font-size: 0.875rem;
+    border: none;
+    border-radius: 0.125rem;
+    min-width: 0.0625rem;
+}
+//Ends here
+
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000; /* Ensures it is above other content */
+  }
+  
+  .loader-text {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }

@@ -1,0 +1,92 @@
+<div class="main">
+    <ul class="cards">
+      <li class="cards_item">
+        <div class="card">
+          <div class="card_header color-purple">Campus Heart Forum</div>
+          <div class="card_content">
+            <div class="card_title">Daily Alarm Count</div>
+            <h2 class="card_text">{{ zoneCount0 }}</h2>
+            <div class="card_title">LAST UPDATED : {{now | date : 'dd MMMM YYYY 	hh:mm aa'}}</div>
+          </div>
+        </div>
+      </li>
+      <li class="cards_item cards-3" >
+        <div class="card">
+            <div class="card_header color-purple">Main Entrance</div>
+            <div class="card_content">
+              <div class="card_title">Daily Alarm Count</div>
+              <h2 class="card_text">{{ zoneCount1 }}</h2>
+              <div class="card_title">LAST UPDATED : {{now | date : 'dd MMMM YYYY 	hh:mm aa'}}</div>
+            </div>
+        </div>
+      </li>
+      <li class="cards_item">
+        <div class="card">
+            <div class="card_header color-purple">Drop Off</div>
+            <div class="card_content">
+              <div class="card_title">Daily Alarm Count</div>
+              <h2 class="card_text">{{ zoneCount2 }}</h2>
+              <div class="card_title">LAST UPDATED : {{now | date : 'dd MMMM YYYY 	hh:mm aa'}}</div>
+            </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  
+  <div class="show-rows">
+    <span class="text-rows"> Show rows</span>
+    <input class="input-rows" oninput="this.value = this.value ? Math.max(this.min, this.value) : this.min;" type="number" id="rowNumber" [min]="1" [max]="maxRows" [(ngModel)]="numberOfRows" (ngModelChange)="updateRows()" (keydown)="validateInput($event)">
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th style="padding-left: 0.5rem;">No</th>
+          <th>Area</th>
+          <th>Status</th>
+          <th>Threshold</th>
+          <th>Start Date & Time</th>
+          <th>End Date & Time</th>
+          <th>Duration</th>
+          <th>Max</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of alerts; let i = index">
+          <td style="padding-left: 0.5rem;">{{rowNumberOffset + i + 1}}</td>
+          <td>
+            <div *ngIf="item.zone == 0">Campus Heart Forum</div>
+            <div *ngIf="item.zone == 1">Main Entrance</div>
+            <div *ngIf="item.zone == 2">Drop Off</div>
+          </td>
+          <td style="display: flex;">
+            <div *ngIf="item.active === true" class="circle-red" style="padding-left: 0.18rem;"><img src="./../../../../assets/gifs/red-circle.gif">Active</div>
+            <div *ngIf="item.active === false" class="circle-green"><img src="./../../../../assets/gifs/green-circle.png">Normalized</div>
+          </td>
+          <td>
+            <div *ngIf="item.zone == 0">{{camera[0]?.fmThreshold}}</div>
+            <div *ngIf="item.zone == 1">{{camera[1]?.fmThreshold}}</div>
+            <div *ngIf="item.zone == 2">{{camera[2]?.fmThreshold}}</div>
+          </td>
+          <td>{{item.startTime | date : 'dd-MM-YYYY 	hh:mm:ss aa'}}</td>
+          <td>{{item.stopTime | date : 'dd-MM-YYYY 	hh:mm:ss aa'}}</td>
+          <td>
+            <div *ngIf="item.active === true"></div>
+            <div *ngIf="item.active === false">{{ calculateDurationInMinutes(item.startTime, item.stopTime) }} Min</div>
+          </td>
+          <td>{{item.max}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="pagination">
+    <div class="pageupdown"><button [disabled]="pageNumber === 1" [style.color]="pageNumber === 1 ? 'lightgray' : 'black'" style="margin-right: 1rem;" (click)="previousPage()"><</button></div>
+    <div class="page-num">{{pageNumber}}</div>
+    <div class="pageupdown"><button [disabled]="pageNumber === totalPages" [style.color]="pageNumber === totalPages ? 'lightgray' : 'black'" (click)="nextPage()">></button></div>
+</div>
+      
+  
+  
+  

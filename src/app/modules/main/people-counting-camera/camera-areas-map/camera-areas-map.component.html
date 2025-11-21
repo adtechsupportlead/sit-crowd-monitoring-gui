@@ -1,0 +1,19 @@
+<div class="camera-areas-map">
+    <!-- Buttons for different areas -->
+     <div class="tabs">
+       <button nz-button nzType="default" class="tabBtn" [ngClass]="{ 'active': tabId == 1 }" (click)="navigateToComponent('1')">Campus Heart Forum</button>
+       <button nz-button nzType="default" class="tabBtn" [ngClass]="{ 'active': tabId == 2 }" (click)="navigateToComponent('2')">Main Entrance</button>
+       <button nz-button nzType="default" class="tabBtn" [ngClass]="{ 'active': tabId == 3 }" (click)="navigateToComponent('3')">Drop-off</button>
+     </div>
+
+    <div class="campusHeartForum" *ngIf="tabId==1">
+      <app-sit-west-zone-forum></app-sit-west-zone-forum>
+    </div>
+    <div class="mainentrance" *ngIf="tabId==2">
+      <app-main-entrance></app-main-entrance>
+    </div>
+    <div class="dropOff" *ngIf="tabId==3">
+      <app-drop-off></app-drop-off>
+    </div>
+  </div>
+  

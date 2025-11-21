@@ -1,0 +1,76 @@
+.ngx-menu-row {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+
+  border-top-right-radius:0;
+  border-bottom-right-radius:0;
+
+  & .ngx-icon {
+    transition: 250ms all ease-in;
+    color: #fff;
+
+    &.rotate-up {
+      transform: rotate(180deg);
+    }
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.2);;
+  }
+
+  &.link-active {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.ngx-menu-list-children {
+  margin-left: 0;
+  padding-left: 2rem !important;
+
+  & li {
+    color: #fff;
+    
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    &.active {
+      background-color: rgba(255, 255, 255, 0.2);
+  }
+  }
+
+  .turn-arrow {
+    animation-name: turn-arrow-forwards;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+  }
+
+  .turn-arrow-reverse {
+    animation-name: turn-arrow-backwards;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes turn-arrow-forwards {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(90deg);
+    }
+  }
+
+  @keyframes turn-arrow-backwards {
+    0% {
+      transform: rotate(90deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+}

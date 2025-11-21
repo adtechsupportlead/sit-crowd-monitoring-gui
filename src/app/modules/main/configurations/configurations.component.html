@@ -1,0 +1,132 @@
+<div class="main">
+    <div class="tabs-buttons">
+        <div nz-row>
+          <div nz-col nzSpan="15">
+            <div class="tabs">
+              <button id="tab1" [class.active]="id === 'tab1'" (click)="tabClick('tab1')">People Counting Camera Configurations</button>
+              <button id="tab2" [class.active]="id === 'tab2'" (click)="tabClick('tab2')">Smart Sensors Configuration</button>
+            </div>
+          </div>
+        </div>
+</div>
+
+<div *ngIf="id === 'tab1'" class="table-container" style="margin-top: 0">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="padding-left: 1rem;">Area</th>
+                    <th>Holding Capacity Configuration</th>
+                    <th>FM Defined Threshold Configuration</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+              
+            <ng-container *ngFor="let tabledata of table; let i = index">
+             <tr>
+                <td style="padding-left: 1rem;">{{tabledata.zone}}</td>
+                <td *ngIf="!tabledata.editing">{{tabledata.capacity}}</td>
+                <td *ngIf="tabledata.editing">
+                    <input type="number" [(ngModel)]="tabledata.capacity" [disabled]="!tabledata.isEnabled" [min]="0">
+                </td>
+                <td *ngIf="!tabledata.editing">{{tabledata.fmThreshold}}</td>
+                <td *ngIf="tabledata.editing">
+                    <input type="number" [(ngModel)]="tabledata.fmThreshold" [min]="0">
+                </td>
+                <td><span>
+                    <a (click)="tabledata.editing = true" style="border: none;"><i class="iconify"
+                        data-icon="uil:edit-alt" style="margin-right: 0.85rem;"></i></a>
+                  </span>
+                  <span>
+                    <a (click)="saveTableData(tabledata)" style="border: none;"><i class="iconify"
+                        data-icon="fluent:save-24-regular"></i></a>
+                  </span>
+                </td>
+             </tr>
+            </ng-container> 
+        </table>   
+    </div>
+  </div>
+  <div *ngIf="id === 'tab2'" class="table-container">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="padding-left: 1rem;">Zone</th>
+                    <th>Location</th>
+                    <th>Holding Capacity Configuration</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tr>
+                <td style="padding-left: 1rem;">Campus Heart</td>
+                <td>
+                    <select [(ngModel)]="selectedArea" style="width: 16.5rem;">
+                        <ng-container *ngFor="let option of sensor1">
+                            <option [value]="option.tagId">{{ option.area }}</option>
+                        </ng-container>
+                    </select>
+                </td>
+                <td *ngIf="!edit">{{ getCapacity()}}</td>
+                <td *ngIf="edit">
+                    <input type="number" [(ngModel)]="capacity1" [min]="0">
+                </td> 
+                <td *ngIf="disablesmart1"><span>
+                    <a (click)="edit = true" style="border: none;"><i class="iconify"
+                        data-icon="uil:edit-alt" style="margin-right: 0.85rem;"></i></a>
+                  </span>
+                  <span>
+                    <a (click)="saveTableDatatab2()" style="border: none;"><i class="iconify"
+                        data-icon="fluent:save-24-regular"></i></a>
+                  </span>
+                </td>
+                <td *ngIf="!disablesmart1">
+                    <span style="opacity: 0.5; cursor: not-allowed;">
+                    <a style="border: none; pointer-events: none;"><i class="iconify"
+                        data-icon="uil:edit-alt" style="margin-right: 0.85rem;"></i></a>
+                  </span>
+                  <span style="opacity: 0.5; cursor: not-allowed;">
+                    <a style="border: none; pointer-events: none;"><i class="iconify"
+                        data-icon="fluent:save-24-regular"></i></a>
+                  </span>
+                </td>
+             </tr>
+
+             <tr>
+                <td style="padding-left: 1rem;">Campus Court</td>
+                <td>
+                    <select [(ngModel)]="selectedArea2" style="width: 16.5rem;">
+                        <ng-container *ngFor="let option1 of sensor2">
+                            <option [value]="option1.tagId">{{ option1.area }}</option>
+                        </ng-container>
+                    </select> 
+                </td>
+                <td *ngIf="!edit2">{{ getCapacity2()}}</td>
+                <td *ngIf="edit2">
+                    <input type="number" [(ngModel)]="capacity2" [disabled]="!disablesmart2" [min]="0">
+                </td>
+                <td *ngIf="disablesmart2">
+                    <span>
+                        <a (click)="edit2 = true" style="border: none;"><i class="iconify"
+                            data-icon="uil:edit-alt" style="margin-right: 0.85rem;"></i></a>
+                      </span>
+                      <span>
+                        <a (click)="saveTableDatatab22()" style="border: none;"><i class="iconify"
+                            data-icon="fluent:save-24-regular"></i></a>
+                      </span>    
+                </td>
+                <td *ngIf="!disablesmart2">
+                    <span style="opacity: 0.5; cursor: not-allowed;">
+                    <a style="border: none; pointer-events: none;"><i class="iconify"
+                        data-icon="uil:edit-alt" style="margin-right: 0.85rem;"></i></a>
+                  </span>
+                  <span style="opacity: 0.5; cursor: not-allowed;">
+                    <a style="border: none; pointer-events: none;"><i class="iconify"
+                        data-icon="fluent:save-24-regular"></i></a>
+                  </span>
+                </td>
+             </tr>
+        </table>   
+    </div>
+  </div>
+</div>

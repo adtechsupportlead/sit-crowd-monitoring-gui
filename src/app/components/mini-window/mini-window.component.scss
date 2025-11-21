@@ -1,0 +1,67 @@
+.mini-window {
+  position: fixed;
+  background-color: #FFF;
+  border: 0.0625rem solid #CCC;
+  box-shadow: 0 0 0.625rem rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  width: 45%;
+  overflow: auto;
+  resize: none;
+}
+
+.mini-window-header {
+  background-color: #3F51B5;
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: #FFFFFF;
+  padding: 0.45rem 0rem 0.25rem 0.5rem;
+  cursor: move;
+  position: relative;
+}
+
+.close-button {
+  position: absolute;
+  top: 0.03125rem;
+  right: 0.03125rem;
+  background: none;
+  border: none;
+  border-radius: 45%;
+  color: #FFF;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.mini-window-content {
+  padding: 0.5rem;
+  width: 100%;
+  height: auto;
+  text-align: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.video-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.countdown {
+  font-size: 48px;
+  font-weight: bold;
+  color: #3F51B5;
+  animation: pulse 1s infinite;
+  margin: 100px auto;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}

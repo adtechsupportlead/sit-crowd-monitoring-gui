@@ -1,0 +1,16 @@
+<div [class.on-compact]="compact">
+    <div class="ngx-menu">
+        <div class="gg-menu" (click)="toggleCompact()">
+            <i class="iconify" data-icon="gg:menu-left"></i>
+        </div>
+        <ngx-menu-group *ngFor="let item of items; index as i;" class="ngx-menu-list" 
+        [compact]="compact" [item]="item" [link]="link">
+        </ngx-menu-group>
+    </div>
+</div>
+<!-- <div> {{mobileQuery.matches}}</div> -->
+
+<!-- <ul nz-menu nzTheme="dark" nzMode="inline" [nzInlineCollapsed]="compact">
+    <ngx-menu-group *ngFor="let item of items; index as i;" [compact]="compact" [item]="item" [link]="link">
+    </ngx-menu-group>
+</ul> -->

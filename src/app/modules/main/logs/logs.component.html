@@ -1,0 +1,86 @@
+<div class="main-page">  
+    <div class="table-container">
+        <div class="filter-controls">
+            <p class="sub-title-logs"><b>All Logs</b></p>
+            <p class="filtername" style="margin-left: auto;">Area</p>
+            <select [(ngModel)]="selectedBlock" (change)="updateFilteredTable()" name="selectedBlock" class="selection">
+                <option value="all">All</option>
+                <option *ngFor="let block of uniqueBlocks" [value]="block">{{block}}</option>
+            </select>
+            <p class="filtername">Configuration Type</p> 
+            <select [(ngModel)]="selectedLevel" (change)="updateFilteredTable()" name="selectedLevel" class="selection1">
+                <option value="all">All</option>  
+                <option *ngFor="let levels of uniqueLevels" [value]="levels">{{levels}}</option>
+            </select>
+            <div class="pagination">
+              <div class="pageupdown"><button [disabled]="pageNumber === 1" [style.color]="pageNumber === 1 ? 'lightgray' : 'black'" style="margin-right: 1rem;" (click)="previousPage()"><</button></div>
+              <div class="page-num">{{pageNumber}}</div>
+              <div class="pageupdown"><button [disabled]="pageNumber === getMaxPage()" [style.color]="pageNumber === getMaxPage() ? 'lightgray' : 'black'" (click)="nextPage()">></button></div>
+          </div>
+    </div>
+        <table>
+            <div></div>
+            <tr>
+              <th style="padding-left: 0.85rem;">User Name</th>
+              <th>Area</th>
+              <th>Sub Location</th>
+              <th>Configuration Type</th>
+              <th style="padding-left: 3rem;">Updated Value</th>
+              <th>Time</th>
+            </tr>
+            <ng-container *ngFor="let tabledata of filteredtable.slice((pageNumber - 1) * itemsPerPage, pageNumber * itemsPerPage)">
+             <tr>
+                <td style="padding-left: 0.85rem;">{{tabledata.username}}</td>
+                <td>{{tabledata.area}}</td>
+                <td>
+                  {{ tabledata.subModule ? tabledata.subModule.split('-')[0] : '-' }} <br>
+                  <span *ngIf="tabledata.subModule">
+                    ({{ tabledata.subModule.split('-').slice(1)|| ' ' }})
+                  </span>
+                </td>                
+                <td>
+                  {{ tabledata.configurationtype.split('-')[0]}}<br>
+                  {{ tabledata.configurationtype.split('-').slice(1).join('-')}}
+                </td>
+                <td style="padding-left: 3rem;">{{tabledata.updatedvalue}}</td>
+                <td>{{tabledata.time | date : 'dd-MM-yyyy HH:mm:ss' }}</td> 
+             </tr>
+            </ng-container>
+        </table>
+    </div> 
+    <div class="btn-text-right">
+        <button type="button" class="btn" nz-button (click)="buttonclickCSVPDF()"><i class="iconify" data-icon="akar-icons:download"></i>Export to CSV/PDF</button>
+    </div> 
+    </div>
+    <nz-modal [(nzVisible)]="isVisible" nzClosable="false" nzTitle="Logs Download" nzWidth="17rem"
+      [nzFooter]="null"> 
+      <ng-container *nzModalContent>
+        <form [formGroup]="radioButtonReactiveForm">
+          <form [formGroup]="radioButtonReactiveForm">
+            <div class="radio_container">
+              <div style="display: flex; justify-content: center; align-items: center;">
+                <input type="radio" formControlName="radioStatus" value="CSV" (change)="radioChange($event.target.value)"> 
+                <label class="radio_lable">
+                  .csv File
+                </label>
+              </div>
+              <div style="display: flex; justify-content: center; align-items: center;">
+                <input type="radio" formControlName="radioStatus" value="PDF" (change)="radioChange($event.target.value)"> 
+                <label class="radio_lable">
+                  .pdf File
+                </label>
+              </div>
+            </div>
+          </form>
+          
+        </form>
+        <div class="button_container">
+          <button class="btn" style="width: 4.6875rem; background-color:  #e3e7fc; color:  #3F51B5; margin-top: 1.5625rem;"
+            (click)="handleCancel()">Cancel</button>
+          <button class="btn"
+            style="width: 4.6875rem; background-color: #3F51B5;color: white;margin-top: 1.5625rem ;margin-left: 1.875rem;"
+            (click)="handleOk()">Ok</button>
+        </div>
+      </ng-container>
+    </nz-modal>
+    

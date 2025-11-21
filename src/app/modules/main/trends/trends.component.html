@@ -1,0 +1,151 @@
+<div class="main-title">
+    <div class="left">
+        <div class="row report-type">
+            <div class="col-3">
+                <p>Area</p>
+            </div>
+            <div class="col-9">
+                <div class="select-wrapper">
+                    <select (change)="selectChangeHandler($event)" [disabled]="isLoadingData">
+                        <option value=0>Campus Heart Forum</option>
+                        <option value=1>Main Entrance</option>
+                        <option value=2>Drop Off</option>
+                        <option value=3>Overall Campus</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <div class="right">
+      <p>Period
+       <span>
+        <button id="24H" [class.active] ="id === '24H'" (click)="buttonClick('24H')" [disabled]="isLoadingData">24H</button>
+        <button id="7D"  [class.active] ="id === '7D'" (click)="buttonClick('7D')" [disabled]="isLoadingData">7D</button>
+        <button id="30D" [class.active] ="id === '30D'" (click)="buttonClick('30D')" [disabled]="isLoadingData">30D</button>
+        <button id="12M" [class.active] ="id === '12M'" (click)="buttonClick('12M')" [disabled]="isLoadingData">12M</button>
+        <button *ngIf="id==='24H'" nz-popover nzPopoverTrigger="click" [nzPopoverContent]="contentTemplateDate" nzPopoverPlacement="bottomRight" [disabled]="isLoadingData">
+            <img src="./assets/icons/calendar.png"></button>
+        <button *ngIf="id==='7D'" nz-popover nzPopoverTrigger="click" [nzPopoverContent]="contentTemplateWeek" nzPopoverPlacement="bottomRight" [disabled]="isLoadingData">
+            <img src="./assets/icons/calendar.png"></button>
+        <button *ngIf="id==='30D'" nz-popover nzPopoverTrigger="click" [nzPopoverContent]="contentTemplateMonth" nzPopoverPlacement="bottomRight" [disabled]="isLoadingData">
+            <img src="./assets/icons/calendar.png"></button>
+        <button *ngIf="id==='12M'" nz-popover nzPopoverTrigger="click" [nzPopoverContent]="contentTemplateYear" nzPopoverPlacement="bottomRight" [disabled]="isLoadingData">
+            <img src="./assets/icons/calendar.png"></button>
+        
+        <ng-template  #contentTemplateDate>
+            <div class="trend_calender">
+
+                <nz-date-picker  tag="main-year" nzInline nzMode="date" [(ngModel)]="date" (ngModelChange)="onChangeDate($event)" [nzDisabledDate]="disableFutureDates"></nz-date-picker>
+            </div>
+        </ng-template>
+        <ng-template #contentTemplateWeek>
+            <div class="trend_calender">
+
+                <nz-date-picker nzInline nzMode="date" [(ngModel)]="week" (ngModelChange)="onChangeWeek($event)" [nzDisabledDate]="disableFutureDates"></nz-date-picker>
+            </div>
+        </ng-template>
+        <ng-template #contentTemplateMonth>
+            <div class="trend_calender">
+
+                <nz-date-picker nzInline nzMode="month" [(ngModel)]="monthth" (ngModelChange)="onChangeMonth($event)" [nzDisabledDate]="disableFutureDates"></nz-date-picker>
+            </div>
+        </ng-template>
+        <ng-template #contentTemplateYear>
+            <div class="trend_calender">
+
+                <nz-date-picker nzInline nzMode="year" [(ngModel)]="year" (ngModelChange)="onChangeYear($event)" [nzDisabledDate]="disableFutureDates"></nz-date-picker>
+            </div>
+        </ng-template>
+       </span>
+      </p>
+    </div>
+</div>
+
+<div class="chart-section">
+    <nz-card style="overflow-x: auto;">
+        <div class="header">
+            <div class="left">
+                <p>People Count</p>
+            </div>
+            <div class="right">
+                <p *ngIf="id === '24H'">{{selectedDateNewFormat}}</p>
+                <p *ngIf="id === '7D'">{{selectedDateSixDaysAgoNewFormat}} - {{selectedWeekNewFormat}}</p>
+                <p *ngIf="id === '30D'"><span *ngIf="isthistime">{{selectedLastMonth}} {{selectedYear}}   - </span> {{selectedMonth}} {{selectedYear}}</p>
+                <p *ngIf="id === '12M'"><span *ngIf="isthistimeyear">{{selectedLastYear}}  - </span> {{selectedYearOnly}}</p>
+            </div>
+        </div>
+        <div class="no-data" *ngIf="emptyPeopledata">
+            <!-- <h1>No data to show</h1> --> 
+            <nz-empty></nz-empty>
+        </div>
+        <div class="loading" *ngIf="isLoadingData">
+            <nz-spin></nz-spin>
+        </div>
+        <div *ngIf="!emptyPeopledata && !isLoadingData" style="text-align: center;">
+            <div class="page">
+                <div class="page-content" >
+                    <div class="charts-container">  
+                        <apx-chart
+                              [series]="ChartOptionsBar.series"
+                              [chart]="ChartOptionsBar.chart"
+                              [xaxis]="ChartOptionsBar.xaxis"
+                              [yaxis]="ChartOptionsBar.yaxis"
+                              [grid]="ChartOptionsBar.grid"
+                              [stroke]="ChartOptionsBar.stroke"
+                              [legend]="ChartOptionsBar.legend"
+                              [tooltip]="ChartOptionsBar.tooltip"
+                        ></apx-chart>
+                     </div>
+                </div>
+            </div> 
+            <div class="container1" *ngIf="selectedZone !=3">
+                <div class="line"></div>
+                <div class="text">Threshold</div>
+            </div>
+        </div>
+        
+    </nz-card>
+</div>
+
+<div class="chart-section">
+    <nz-card style="overflow-x: auto;">
+        <div class="header">
+            <div class="left">
+                <p>Alarm Count</p>
+            </div>
+            <div class="right">
+                <p *ngIf="id === '24H'">{{selectedDateNewFormat}}</p>
+                <p *ngIf="id === '7D'">{{selectedDateSixDaysAgoNewFormat}} - {{selectedWeekNewFormat}}</p>
+                <p *ngIf="id === '30D'"><span *ngIf="isthistime">{{selectedLastMonth}} {{selectedYear}}   - </span> {{selectedMonth}} {{selectedYear}}</p>
+                <p *ngIf="id === '12M'"><span *ngIf="isthistimeyear">{{selectedLastYear}}  - </span> {{selectedYearOnly}}</p>
+            </div>
+        </div>
+        <div class="no-data" *ngIf="emptyAlarmdata">
+            <!-- <h1>No data to show</h1> -->
+            <nz-empty></nz-empty>
+        </div>
+        <div class="loading" *ngIf="isLoadingData">
+            <nz-spin></nz-spin>
+        </div>
+        <div *ngIf="!emptyAlarmdata && !isLoadingData">
+            <div class="page1">
+                  <div class="charts-container">
+                    <apx-chart
+                              [series]="ChartOptionsAlarm.series"
+                              [chart]="ChartOptionsAlarm.chart"
+                              [xaxis]="ChartOptionsAlarm.xaxis"
+                              [yaxis]="ChartOptionsAlarm.yaxis"
+                              [grid]="ChartOptionsAlarm.grid"
+                              [stroke]="ChartOptionsAlarm.stroke"
+                              [legend]="ChartOptionsAlarm.legend"
+                              [tooltip]="ChartOptionsAlarm.tooltip"
+                            ></apx-chart>
+                  </div>
+            </div>
+        </div>
+    </nz-card>
+</div>
+
+<div class="btn-text-right">
+    <button type="button" class="btn" (click)="export()" [disabled]="emptyAlarmdata && emptyPeopledata && isLoadingData"><i class="iconify" data-icon="akar-icons:download"></i>Export</button>
+</div>

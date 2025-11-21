@@ -1,0 +1,464 @@
+<div *ngIf="loading" class="loader-overlay">
+  <div class="loader-text">Generating Report...</div>
+</div>
+<nz-card>
+  <div class="container">
+    <div class="row">
+        <div class="col-2">
+            <p>Report Type</p>
+        </div>
+        <div class="col-10">
+            <nz-select select style="width: 22rem;" nzPlaceHolder="Select Report Type" [(ngModel)]="selectedReportType" >
+              <nz-option nzValue="op1" nzLabel="Crowd Data - People Counting Cameras"></nz-option>
+              <nz-option nzValue="op2" nzLabel="Alarm Trends - People Counting Cameras"></nz-option>
+              <nz-option nzValue="op3" nzLabel="Crowd Data - Smart Sensors"></nz-option>
+          </nz-select>
+        </div> 
+    </div>
+</div>
+<hr>
+    <div class="container">
+        <div class="row">
+            <div class="col-2">
+                <p>Select Area</p>
+            </div>
+            <div class="col-10">
+                <div *ngIf="selectedReportType === 'op1' || selectedReportType === 'op2'">  
+                  <div class="row">
+                    <div class="col-5"><label><p >Overall Campus</p></label></div><div class="col-3"><input type="radio" id="Overall" name="periods" value=3 [(ngModel)]="selectedZone"/></div>
+                  </div>
+                  <div class="row">
+                    <div class="col-5"><label><p>SIT Campus Heart Forum</p></label></div><div class="col-3"><input type="radio" id="West" name="periods" value=0 [(ngModel)]="selectedZone"/></div>
+                  </div>
+                  <div class="row">
+                    <div class="col-5"><label><p>Main Entrance</p></label></div><div class="col-3"><input type="radio" id="Main" name="periods" value=1 [(ngModel)]="selectedZone"/></div>
+                  </div>
+                  <div class="row">
+                    <div class="col-5"><label><p>Drop Off</p></label></div><div class="col-3"><input type="radio" id="Drop" name="periods" value=2 [(ngModel)]="selectedZone"/></div>
+                  </div>
+                    
+                </div>
+                <div *ngIf="selectedReportType === 'op3'">  
+                  <div class="row">
+                    <div class="col-5"><label><p >Campus Heart</p></label></div><div class="col-3"><input type="radio" id="Overall" name="periods" value=4 [(ngModel)]="selectedZone"/></div>
+                  </div>
+                  <div class="row">
+                    <div class="col-5"><label><p>Campus Court</p></label></div><div class="col-3"><input type="radio" id="West" name="periods" value=5 [(ngModel)]="selectedZone"/></div>
+                  </div>                                   
+                </div>
+            </div> 
+        </div>
+    </div>
+    <hr>
+    <div class="container">
+        <div class="row" *ngIf="selectedReportType === 'op1' || selectedReportType === 'op2'">
+            <div class="col-2">
+                <p>Time</p>
+            </div>
+            <div class="col-10 flex-class">
+                <div style="display: flex;">
+                    <label><p>Day</p></label><input type="radio" id="24H" name="period" value="24H" [(ngModel)]="id" (ngModelChange)="onRadioChange()" style="margin-right: 4rem;"/>
+                    <label><p>Month</p></label><input type="radio" id="30D" name="period" value="30D" [(ngModel)]="id" (ngModelChange)="onRadioChange()" style="margin-right: 4rem;"/>
+                    <label><p>Year</p></label><input type="radio" id="12M" name="period" value="12M" [(ngModel)]="id" (ngModelChange)="onRadioChange()" style="margin-right: 4rem;"/>
+                </div>
+            </div> 
+            <div class="col-2">
+                <p></p>
+            </div>
+            <div class="col-10 flex-class"> 
+                <div *ngIf="id === '24H'" class="picker">
+                     <p style="padding-right: 1rem;">Day</p>
+                     <nz-date-picker nzSize='small'nzMode="date" [(ngModel)]="selectedDay" (ngModelChange)="onChangeDate($event,datepickerYear)" nzPlaceHolder="Select Date" [nzDisabledDate]="disableFutureDates"></nz-date-picker>
+                 </div>
+                <div *ngIf="id === '30D'" class="picker">
+                     <p style="padding-right: 1rem;">Month</p>
+                     <nz-date-picker nzSize='small' nzMode="month" [(ngModel)]="selectedDay" (ngModelChange)="onChangeMonth($event)" nzPlaceHolder="Select Month" [nzDisabledDate]="disableFutureDates"></nz-date-picker>
+                </div>
+                <div *ngIf="id === '12M'" class="picker">
+                     <p style="padding-right: 1rem;">Year</p>
+                     <nz-date-picker nzSize='small' nzMode="year" [(ngModel)]="selectedDay" (ngModelChange)="onChangeYear($event)" nzPlaceHolder="Select Year" [nzDisabledDate]="disableFutureDates"></nz-date-picker>
+                </div>
+            </div>        
+        </div>
+
+        <div class="row" *ngIf="selectedReportType === 'op3'">
+          <div class="col-2">
+              <p>Time</p>
+          </div>
+          <div class="col-10 flex-class">
+            <div style="display: flex;">
+                  <p style="padding-right: 1rem;">Day</p>
+                  <nz-date-picker nzSize='small'nzMode="date" [(ngModel)]="selectedDay" (ngModelChange)="onChangeDate($event,datepickerYear)" nzPlaceHolder="Select Date" [nzDisabledDate]="disableNonMondays"></nz-date-picker>
+            </div>
+        </div>        
+      </div>
+    </div>
+    <div class="container">
+        <div class="button-groups">
+            <button nz-button (click)="preview()" [disabled]="!selectedDay">Preview</button>
+            <button nz-button (click)="download()" [disabled]="!selectedDay">Download</button>
+        </div>
+    </div>
+</nz-card>
+
+<div class="daily-page" *ngIf="selectedReportType === 'op1' || selectedReportType === 'op2'" #chartContainer style="position: absolute; top: -9999px; width: 100%;">
+  <apx-chart #chart 
+              [series]="chartOptions.series"
+              [chart]="chartOptions.chart"
+              [xaxis]="chartOptions.xaxis"
+              [yaxis]="chartOptions.yaxis"
+              [grid]="chartOptions.grid"
+              [stroke]="chartOptions.stroke"
+              [legend]="chartOptions.legend" 
+              [tooltip]="chartOptions.tooltip">
+  </apx-chart>
+  <!-- <div class="inline-calss" *ngIf="selectedReportType === 'op1'" style="display: flex; flex-direction: row; justify-content: center; font-size: 0.6rem; margin-top: -0.8rem;">
+      <div>
+          <div class="container1">
+              <div class="line"></div><span style="font-size: 1rem;">Contracted Capacity</span>
+          </div>
+      </div>
+  </div> -->
+</div>
+
+<div class="daily-page" *ngIf="selectedReportType === 'op3'" #chartContainer1 style="position: absolute; top: -9999px; width: 100%;">
+  <apx-chart
+                            [series]="chartOptions1.series"
+                            [chart]="chartOptions1.chart"
+                            [xaxis]="chartOptions1.xaxis"
+                            [legend]="chartOptions1.legend"
+                            [tooltip]="chartOptions1.tooltip"
+                            [dataLabels]="chartOptions1.dataLabels"
+                            [plotOptions]="chartOptions1.plotOptions"
+  ></apx-chart>
+  <div>
+    <div class="color-code">
+        <div class="color-content" style="margin-right: 9.7rem;">
+            <div class="square" style="background: #58A55C;"></div>
+            <div class="color-text">0-25% Not Crowded</div>
+        </div>
+       <div class="color-content">
+            <div class="square" style="background: #F8BC33;"></div>
+            <div class="color-text">25-50% Some Crowded</div>
+        </div>
+    </div>
+
+    <div class="color-code" style="margin-top: 0.8rem;">
+        <div class="color-content" style="margin-right: 11rem;">
+            <div class="square" style="background: #FF6D01;"></div>
+            <div class="color-text">50-75% Crowded</div>
+        </div>
+        <div class="color-content" style="margin-right: 7rem;"> 
+            <div class="square" style="background: #E24C1A;"></div>
+            <div class="color-text">75% Max</div>
+        </div>
+        <div class="color-content">
+            <div class="square" style="background: #000000;"></div>
+            <div class="color-text">No Data</div>
+        </div>
+   </div>
+  </div>
+</div>
+
+<div class="daily-page" *ngIf="selectedReportType === 'op3'" #chartContainer2 style="position: absolute; top: -9999px; width: 100%;">
+  <apx-chart
+                            [series]="chartOptions2.series"
+                            [chart]="chartOptions2.chart"
+                            [xaxis]="chartOptions2.xaxis"
+                            [legend]="chartOptions2.legend"
+                            [tooltip]="chartOptions2.tooltip"
+                            [dataLabels]="chartOptions2.dataLabels"
+                            [plotOptions]="chartOptions2.plotOptions"
+  ></apx-chart>
+  <div>
+    <div class="color-code">
+        <div class="color-content" style="margin-right: 9.7rem;">
+            <div class="square" style="background: #58A55C;"></div>
+            <div class="color-text">0-25% Not Crowded</div>
+        </div>
+       <div class="color-content">
+            <div class="square" style="background: #F8BC33;"></div>
+            <div class="color-text">25-50% Some Crowded</div>
+        </div>
+    </div>
+
+    <div class="color-code" style="margin-top: 0.8rem;">
+        <div class="color-content" style="margin-right: 11rem;">
+            <div class="square" style="background: #FF6D01;"></div>
+            <div class="color-text">50-75% Crowded</div>
+        </div>
+        <div class="color-content" style="margin-right: 7rem;"> 
+            <div class="square" style="background: #E24C1A;"></div>
+            <div class="color-text">75% Max</div>
+        </div>
+        <div class="color-content">
+            <div class="square" style="background: #000000;"></div>
+            <div class="color-text">No Data</div>
+        </div>
+   </div>
+  </div>
+</div>
+
+<div class="daily-page" *ngIf="selectedReportType === 'op3'" #chartContainer3 style="position: absolute; top: -9999px; width: 100%;">
+  <apx-chart
+                            [series]="chartOptions3.series"
+                            [chart]="chartOptions3.chart"
+                            [xaxis]="chartOptions3.xaxis"
+                            [legend]="chartOptions3.legend"
+                            [tooltip]="chartOptions3.tooltip"
+                            [dataLabels]="chartOptions3.dataLabels"
+                            [plotOptions]="chartOptions3.plotOptions"
+  ></apx-chart>
+  <div>
+    <div class="color-code">
+        <div class="color-content" style="margin-right: 9.7rem;">
+            <div class="square" style="background: #58A55C;"></div>
+            <div class="color-text">0-25% Not Crowded</div>
+        </div>
+       <div class="color-content">
+            <div class="square" style="background: #F8BC33;"></div>
+            <div class="color-text">25-50% Some Crowded</div>
+        </div>
+    </div>
+
+    <div class="color-code" style="margin-top: 0.8rem;">
+        <div class="color-content" style="margin-right: 11rem;">
+            <div class="square" style="background: #FF6D01;"></div>
+            <div class="color-text">50-75% Crowded</div>
+        </div>
+        <div class="color-content" style="margin-right: 7rem;"> 
+            <div class="square" style="background: #E24C1A;"></div>
+            <div class="color-text">75% Max</div>
+        </div>
+        <div class="color-content">
+            <div class="square" style="background: #000000;"></div>
+            <div class="color-text">No Data</div>
+        </div>
+   </div>
+  </div>
+</div>
+
+<div class="daily-page" *ngIf="selectedReportType === 'op3'" #chartContainer4 style="position: absolute; top: -9999px; width: 100%;">
+  <apx-chart
+                            [series]="chartOptions4.series"
+                            [chart]="chartOptions4.chart"
+                            [xaxis]="chartOptions4.xaxis"
+                            [legend]="chartOptions4.legend"
+                            [tooltip]="chartOptions4.tooltip"
+                            [dataLabels]="chartOptions4.dataLabels"
+                            [plotOptions]="chartOptions4.plotOptions"
+  ></apx-chart>
+  <div>
+    <div class="color-code">
+        <div class="color-content" style="margin-right: 9.7rem;">
+            <div class="square" style="background: #58A55C;"></div>
+            <div class="color-text">0-25% Not Crowded</div>
+        </div>
+       <div class="color-content">
+            <div class="square" style="background: #F8BC33;"></div>
+            <div class="color-text">25-50% Some Crowded</div>
+        </div>
+    </div>
+
+    <div class="color-code" style="margin-top: 0.8rem;">
+        <div class="color-content" style="margin-right: 11rem;">
+            <div class="square" style="background: #FF6D01;"></div>
+            <div class="color-text">50-75% Crowded</div>
+        </div>
+        <div class="color-content" style="margin-right: 7rem;"> 
+            <div class="square" style="background: #E24C1A;"></div>
+            <div class="color-text">75% Max</div>
+        </div>
+        <div class="color-content">
+            <div class="square" style="background: #000000;"></div>
+            <div class="color-text">No Data</div>
+        </div>
+   </div>
+  </div>
+</div>
+
+<div class="daily-page" *ngIf="selectedReportType === 'op3'" #chartContainer5 style="position: absolute; top: -9999px; width: 100%;">
+  <apx-chart
+                            [series]="chartOptions5.series"
+                            [chart]="chartOptions5.chart"
+                            [xaxis]="chartOptions5.xaxis"
+                            [legend]="chartOptions5.legend"
+                            [tooltip]="chartOptions5.tooltip"
+                            [dataLabels]="chartOptions5.dataLabels"
+                            [plotOptions]="chartOptions5.plotOptions"
+  ></apx-chart>
+  <div>
+    <div class="color-code">
+        <div class="color-content" style="margin-right: 9.7rem;">
+            <div class="square" style="background: #58A55C;"></div>
+            <div class="color-text">0-25% Not Crowded</div>
+        </div>
+       <div class="color-content">
+            <div class="square" style="background: #F8BC33;"></div>
+            <div class="color-text">25-50% Some Crowded</div>
+        </div>
+    </div>
+
+    <div class="color-code" style="margin-top: 0.8rem;">
+        <div class="color-content" style="margin-right: 11rem;">
+            <div class="square" style="background: #FF6D01;"></div>
+            <div class="color-text">50-75% Crowded</div>
+        </div>
+        <div class="color-content" style="margin-right: 7rem;"> 
+            <div class="square" style="background: #E24C1A;"></div>
+            <div class="color-text">75% Max</div>
+        </div>
+        <div class="color-content">
+            <div class="square" style="background: #000000;"></div>
+            <div class="color-text">No Data</div>
+        </div>
+   </div>
+  </div>
+</div>
+
+<div class="daily-page" *ngIf="selectedReportType === 'op3'" #chartContainer6 style="position: absolute; top: -9999px; width: 100%;">
+  <apx-chart
+                            [series]="chartOptions6.series"
+                            [chart]="chartOptions6.chart"
+                            [xaxis]="chartOptions6.xaxis"
+                            [legend]="chartOptions6.legend"
+                            [tooltip]="chartOptions6.tooltip"
+                            [dataLabels]="chartOptions6.dataLabels"
+                            [plotOptions]="chartOptions6.plotOptions"
+  ></apx-chart>
+  <div>
+    <div class="color-code">
+        <div class="color-content" style="margin-right: 9.7rem;">
+            <div class="square" style="background: #58A55C;"></div>
+            <div class="color-text">0-25% Not Crowded</div>
+        </div>
+       <div class="color-content">
+            <div class="square" style="background: #F8BC33;"></div>
+            <div class="color-text">25-50% Some Crowded</div>
+        </div>
+    </div>
+
+    <div class="color-code" style="margin-top: 0.8rem;">
+        <div class="color-content" style="margin-right: 11rem;">
+            <div class="square" style="background: #FF6D01;"></div>
+            <div class="color-text">50-75% Crowded</div>
+        </div>
+        <div class="color-content" style="margin-right: 7rem;"> 
+            <div class="square" style="background: #E24C1A;"></div>
+            <div class="color-text">75% Max</div>
+        </div>
+        <div class="color-content">
+            <div class="square" style="background: #000000;"></div>
+            <div class="color-text">No Data</div>
+        </div>
+   </div>
+  </div>
+</div>
+
+<div class="daily-page" *ngIf="selectedReportType === 'op3'" #chartContainer7 style="position: absolute; top: -9999px; width: 100%;">
+  <apx-chart
+                            [series]="chartOptions7.series"
+                            [chart]="chartOptions7.chart"
+                            [xaxis]="chartOptions7.xaxis"
+                            [legend]="chartOptions7.legend"
+                            [tooltip]="chartOptions7.tooltip"
+                            [dataLabels]="chartOptions7.dataLabels"
+                            [plotOptions]="chartOptions7.plotOptions"
+  ></apx-chart>
+  <div>
+    <div class="color-code">
+        <div class="color-content" style="margin-right: 9.7rem;">
+            <div class="square" style="background: #58A55C;"></div>
+            <div class="color-text">0-25% Not Crowded</div>
+        </div>
+       <div class="color-content">
+            <div class="square" style="background: #F8BC33;"></div>
+            <div class="color-text">25-50% Some Crowded</div>
+        </div>
+    </div>
+
+    <div class="color-code" style="margin-top: 0.8rem;">
+        <div class="color-content" style="margin-right: 11rem;">
+            <div class="square" style="background: #FF6D01;"></div>
+            <div class="color-text">50-75% Crowded</div>
+        </div>
+        <div class="color-content" style="margin-right: 7rem;"> 
+            <div class="square" style="background: #E24C1A;"></div>
+            <div class="color-text">75% Max</div>
+        </div>
+        <div class="color-content">
+            <div class="square" style="background: #000000;"></div>
+            <div class="color-text">No Data</div>
+        </div>
+   </div>
+  </div>
+</div>
+
+<div class="daily-page" *ngIf="selectedReportType === 'op3'" #chartContainer8 style="position: absolute; top: -9999px; width: 100%;">
+  <apx-chart
+                            [series]="chartOptions8.series"
+                            [chart]="chartOptions8.chart"
+                            [xaxis]="chartOptions8.xaxis"
+                            [legend]="chartOptions8.legend"
+                            [tooltip]="chartOptions8.tooltip"
+                            [dataLabels]="chartOptions8.dataLabels"
+                            [plotOptions]="chartOptions8.plotOptions"
+  ></apx-chart>
+  <div>
+    <div class="color-code">
+        <div class="color-content" style="margin-right: 9.7rem;">
+            <div class="square" style="background: #58A55C;"></div>
+            <div class="color-text">0-25% Not Crowded</div>
+        </div>
+       <div class="color-content">
+            <div class="square" style="background: #F8BC33;"></div>
+            <div class="color-text">25-50% Some Crowded</div>
+        </div>
+    </div>
+
+    <div class="color-code" style="margin-top: 0.8rem;">
+        <div class="color-content" style="margin-right: 11rem;">
+            <div class="square" style="background: #FF6D01;"></div>
+            <div class="color-text">50-75% Crowded</div>
+        </div>
+        <div class="color-content" style="margin-right: 7rem;"> 
+            <div class="square" style="background: #E24C1A;"></div>
+            <div class="color-text">75% Max</div>
+        </div>
+        <div class="color-content">
+            <div class="square" style="background: #000000;"></div>
+            <div class="color-text">No Data</div>
+        </div>
+   </div>
+  </div>
+</div>
+
+<nz-modal [(nzVisible)]="isVisible" nzClosable="false" nzTitle="Report Download" nzWidth="17rem"
+  [nzFooter]="null">
+  <ng-container *nzModalContent>
+    <form [formGroup]="radioButtonReactiveForm">
+      <div class="radio_container">
+        <div style="display: flex; justify-content: center; align-items: center;">
+          <input type="radio" formControlName="radioStatus" value="CSV" (change)="radioChange($event.target.value)"> 
+          <label class="radio_lable">
+            .csv File
+          </label>
+        </div>
+        <div style="display: flex; justify-content: center; align-items: center;">
+          <input type="radio" formControlName="radioStatus" value="PDF" (change)="radioChange($event.target.value)"> 
+          <label class="radio_lable">
+            .pdf File
+          </label>
+        </div>
+      </div>
+    </form>
+    <div class="button_container">
+      <button class="btn" style="width: 4.6875rem; background-color:  #e3e7fc; color:  #3F51B5; margin-top: 1.5625rem;"
+        (click)="handleCancel()">Cancel</button>
+      <button class="btn"
+        style="width: 4.6875rem; background-color: #3F51B5;color: white;margin-top: 1.5625rem;margin-left: 1.875rem;"
+        (click)="handleOk()">Ok</button>
+    </div>
+  </ng-container>
+</nz-modal>
+

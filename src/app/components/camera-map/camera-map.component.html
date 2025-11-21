@@ -1,0 +1,45 @@
+<div class="main">
+    <div class="row">
+        <div class="leftcolumn">
+            <div class="card">
+                <div class="card_content">
+                    <img #workplaceImage 
+                          [src]="imageSrc" 
+                          alt="Workplace" 
+                          usemap="#workmap" 
+                          width="100%" 
+                          (load)="onImageLoad()"> 
+                      <map name="workmap">
+                        <area *ngFor="let coord of cameraCoordinates" 
+                              shape="rect" 
+                              [coords]="calculateRectCoordinates(coord.percentageX, coord.percentageY)" 
+                              class="camera-link" 
+                              alt="camera" 
+                              (click)="yourFunction(coord.cameraId)">
+                      </map>
+                </div>
+            </div>
+        </div>
+    </div>
+    <app-mini-window *ngIf="showMiniWindow" 
+          [miniWindowX]="miniWindowX" 
+          [miniWindowY]="miniWindowY" 
+          [camNumber]="camNumber" 
+          [isLoading]="isLoading" 
+          [videoUrl]="videoUrl"
+          [userId]="userId"
+          (closeWindow)="closeMiniWindow()"
+          (startDragging)="onMiniWindowMouseDown($event)">
+    </app-mini-window>
+    <div *ngIf="!isCameraAvailable" class="mini-window" [style.left.px]="miniWindowX" [style.top.px]="miniWindowY">
+        <div class="mini-window-header" (mousedown)="onMiniWindowMouseDown($event)">
+            {{ camNumber }} - Live CCTV
+            <button class="close-button" (click)="closeLabel()">
+              <i class="iconify" data-icon="vaadin:close-small"></i>
+            </button>
+          </div>
+          <div class="mini-window-content">
+            {{notification}}
+          </div>
+    </div>
+  </div>

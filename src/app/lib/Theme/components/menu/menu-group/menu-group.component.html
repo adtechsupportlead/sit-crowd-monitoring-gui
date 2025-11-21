@@ -1,0 +1,28 @@
+<div class="ngx-menu-row" [class.link-active]="childActive" (click)="toggleExpansion(item.expanded)">
+    <ngx-menu-item [title]="item.title" [icon]="item.icon" [link]="item.link" [activeUrl]="link"
+        [compact]="compact">
+    </ngx-menu-item>
+
+    <div *ngIf="item.children && !compact">
+        <div class="ngx-icon" [class.rotate-up]="item.expanded">
+            <i class="iconify" data-icon="ei:chevron-down" data-width="1.5625rem" data-height="1.5625rem"></i>
+        </div>
+    </div>
+</div>
+
+<ul *ngIf="item.children && item.expanded && !compact" class="ngx-menu-list-children">
+    <li *ngFor="let child of item.children" style="list-style: none;" [class.active]="child.active" (click)="toggleChildActive(child)">
+        <ngx-menu-item [title]="child.title" [icon]="child.icon" [link]="child.link" [activeUrl]="link"
+            #menuItem [compact]="compact">
+        </ngx-menu-item>
+    </li>
+</ul>
+
+<!-- <li nz-submenu nzOpen [nzTitle]="item.title" [nzIcon]="item.icon">
+    <ul>
+        <ngx-menu-item *ngFor="let child of item.children" [title]="child.title" [icon]="child.icon" [link]="child.link" [activeUrl]="link"
+            #menuItem [compact]="compact">
+        </ngx-menu-item>
+    </ul>
+</li> -->
+

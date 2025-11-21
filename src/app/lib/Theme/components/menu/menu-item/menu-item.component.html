@@ -1,0 +1,36 @@
+<ng-container  *ngIf="link; else noLink">
+    <div [class.on-compact]="compact">
+        <div class="ngx-menu-item link" [routerLink]="link" [class.link-active]="active" >
+            <span *ngIf="icon">
+                <i class="iconify ngx-icon" [attr.data-icon]="icon"></i>
+            </span>
+    
+            <span class="ngx-menu-title" *ngIf="!compact" [class.title]="icon"> {{title}} </span>
+        </div>
+    </div>
+</ng-container>
+
+<ng-template #noLink>
+    <div [class.on-compact]="compact">
+        <div class="ngx-menu-item">
+            <span *ngIf="icon" class="icon-container">
+                <i class="iconify ngx-icon" [attr.data-icon]="icon"></i>
+            </span>
+    
+            <span class="ngx-menu-title" *ngIf="!compact" [class.title]="icon"> {{title}} </span>
+        </div>
+    </div>
+    
+</ng-template>
+
+<!-- <ng-container *ngIf="link; else noLink">
+    <li nz-menu-item nzMatchRouter>
+        <a [routerLink]="link"> {{title}} </a>
+    </li>
+</ng-container>
+
+<ng-template #noLink>
+    <li nz-menu-item>
+        <a> {{title}} </a>
+    </li>
+</ng-template> -->

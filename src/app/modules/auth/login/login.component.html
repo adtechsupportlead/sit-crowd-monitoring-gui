@@ -1,0 +1,31 @@
+<form [formGroup]="form" (ngSubmit)="login()">
+    <div class="form-control-group">
+        <label for="input-email" class="label">Email address:</label>
+        <input nbInput fullWidth id="input-email" type="string" formControlName="email"
+            placeholder="Email address" fieldsize="large" autofocus>
+
+        <p *ngIf="form.controls.email.value.length < 1 && form.controls.email.dirty" 
+        class="caption status-danger ng-star-inserted"> Email is required! </p>
+
+        <p *ngIf="(!form.controls.email.valid && form.controls.email.value.length > 0) && form.controls.email.dirty" 
+        class="caption status-danger ng-star-inserted"> Invalid email! </p>
+    </div>
+
+    <div class="form-control-group">
+        <span class="label-with-link">
+            <label for="input-password" class="label">Password:</label>
+            <a [routerLink]="['/auth/forgot-password']" class="forgot-password caption-2">Forgot Password?</a>
+        </span>
+
+        <input nbInput fullWidth id="input-password" type="password" formControlName="password"
+            placeholder="Password" fieldsize="large">
+        
+        <p *ngIf="!form.controls.password.valid && form.controls.password.dirty && !error" class="caption status-danger ng-star-inserted"> Password is required! </p>
+        
+        <p *ngIf="error" class="caption status-danger ng-star-inserted"> {{error}} </p>
+    </div>
+
+    <button nbButton type="submit" tabindex="-1" [disabled]="!form.valid || submitted" (click)="login()"> 
+        Log In 
+    </button>
+</form>

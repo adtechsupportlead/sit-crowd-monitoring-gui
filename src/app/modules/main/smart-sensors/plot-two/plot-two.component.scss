@@ -1,0 +1,336 @@
+.title-container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-title {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.9375rem;
+  color: #3F51B5;
+  margin-left: -1rem;
+  flex: 2;
+}
+
+
+.card-deck {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+  
+.card-deck .card {
+  overflow: hidden;
+  margin: 0 0 1rem;
+  border: none;
+  box-shadow: 0px 0.25rem 0.5rem rgba(63, 81, 181, 0.24);
+  border-radius: 0px 0px 0.3125rem 0.3125rem;
+  height: fit-content;
+}
+
+.card-body {
+  padding: 0rem;
+
+  .card-title {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #3F51B5;
+    color: #FFFFFF;
+    padding: 0.5rem 0.5rem 0rem 0.5rem;
+  }
+  
+  .chart {
+    margin-top: -1.75rem;
+    text-align: center;
+  }
+
+// ::ng-deep .apexcharts-xaxis-label {
+//   font-size: 0.4rem !important;
+// }
+
+// ::ng-deep .apexcharts-yaxis-label {
+//   align-items: flex-end !important;
+//   font-size: 0.4rem !important;
+// }
+
+
+  & h5 {
+    background-color: #3F51B5;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.9rem;
+    // line-height: 1.25rem;
+    color: #FFFFFF;
+    
+      
+    .iconify {
+      text-align: right; 
+    }
+
+   }
+
+   & .card-image {
+    width: 100%;
+    padding: 0.5rem 0.25rem 1rem 0.25rem; 
+   }
+
+
+
+  & h1 {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.8rem;
+    line-height: 1.125rem;
+    color: #ACBFD0;
+    text-align: center;
+    padding: 0rem 0rem 0rem 0rem;
+  }
+
+  & .base-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+     & .text {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.875rem;
+      padding-right: 1rem;
+      color: #27251F;
+      margin-bottom: 0rem;
+    }
+
+    & .number {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: #000000;
+      margin-bottom: 0rem;
+    }
+  }
+}
+
+::ng-deep .apexcharts-toolbar {
+    display: none !important;
+}
+
+// ::ng-deep .apexcharts-tooltip {
+//   display: none !important;
+// }
+  
+  // @media (min-width: 576px) and (max-width: 767.98px) {
+  //   .card-deck .card {
+  //     -ms-flex: 0 0 48.7%;
+  //     flex: 0 0 48.7%;
+  //   }
+  // }
+  
+  // @media (min-width: 768px) and (max-width: 991.98px) {
+  //   .card-deck .card {
+  //     -ms-flex: 0 0 32%;
+  //     flex: 0 0 32%;
+  //   }
+  // }
+  
+//   @media (min-width: 992px)
+//   {
+//     .card-deck .card {
+//       -ms-flex: 0 0 24%;
+//       flex: 0 0 24%;
+//     }
+//   }
+
+// @media (min-width: 1200px) 
+// {
+//   .container-xl, .container-lg, .container-md, .container-sm, .container {
+//     max-width: none;
+//   }
+// }
+
+.card-deck .card {
+  -ms-flex: 0 0 24%;
+  flex: 0 0 24%;
+}
+
+.container-xl, .container-lg, .container-md, .container-sm, .container {
+  max-width: none;
+}
+
+.spinner {
+  position:absolute;
+  max-width:45%;
+  max-height:45%;
+  top:50%;
+  left:50%;
+  overflow:visible;
+
+  & ::ng-deep .ant-spin-dot-item {
+    background-color: #3F51B5;
+  }
+}
+
+// ::ng-deep text {
+//   font-size: 1.05rem !important;
+// }
+
+
+
+
+// ::ng-deep .apexcharts-canvas {
+//   display: flex;
+//   justify-content: center;
+//   width: auto !important;
+//   height: auto !important;
+// }
+
+
+.color-code {
+  display: flex;
+  flex-direction: row;
+  padding-left: 0.3rem;
+  flex: 9;
+  margin-bottom: 1rem;
+  justify-content: flex-end;
+ // padding-right: 0.1rem;
+
+   & .color-content {
+    display: flex;
+    flex-direction: row;
+    padding-right: 1rem;
+    // width: 16.66%;
+
+    & .square {
+     width: 0.85rem;
+     height: 0.85rem;
+     margin-right: 0.25rem;
+     border: solid 0.01rem black;
+    //  flex: 1;
+   }
+
+   & .color-text {
+     font-family: 'IBM Plex Sans';
+     font-style: normal;
+     font-weight: 400;
+     font-size: 0.6rem;
+     color: #27251F;
+     flex: 5;
+   }
+ }
+
+ & .color-content1 {
+   display: flex;
+   flex-direction: row;
+   padding-right: 0.3rem;
+   margin-top: 0.5rem;
+   width: 33.33%;
+   //width: 50%;
+
+   & .square {
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-right: 0.25rem;
+    flex: 1;
+  }
+
+  & .color-text {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.6rem;
+    color: #27251F;
+    flex: 5;
+  }
+}
+}
+
+::ng-deep apx-chart > div {    
+  display: flex;
+  justify-content: center;
+}
+
+.card-deck .card{
+  height: 20.5rem;
+}
+
+.card-body > :nth-child(2) {
+  position: relative;
+  top: -1.5rem;
+}
+
+.card-body > :nth-child(3) {
+  position: relative;
+  top: -2.7rem;
+}
+
+@media screen and (min-width: 1270px){
+  .responstive-chart {
+    zoom: 92%;
+  }
+
+  .card-deck .card{
+    height: 25rem;
+  }
+
+  .card-body > :nth-child(2) {
+    position: relative;
+    top: -1.5rem;
+  }
+
+
+  .card-body > :nth-child(3) {
+    position: relative;
+    top: 0rem;
+  }
+      }
+
+@media screen and (min-width: 1910px){
+  .responstive-chart {
+    zoom: 130%;
+  }
+
+  .card-deck .card{
+    height: 20.5rem;
+  }
+
+  .card-body > :nth-child(2) {
+    position: relative;
+    top: -1.5rem;
+  }
+
+
+  .card-body > :nth-child(3) {
+    position: relative;
+    top: -2em;
+  }
+      }
+
+@media screen and (min-width: 3830px){
+  .responstive-chart {
+    zoom: 265%;
+  }
+
+  .card-deck .card{
+    height: 20rem;
+  }
+
+  .card-body > :nth-child(2) {
+    position: relative;
+    top: -2rem;
+  }
+
+
+  .card-body > :nth-child(3) {
+    position: relative;
+    top: -3rem;
+  }
+      }

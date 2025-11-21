@@ -1,0 +1,133 @@
+.main {
+  position: relative;
+
+  .leftcolumn {
+    width: 100%;
+  }
+  
+  .card {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1rem 0rem 0rem 0rem;
+    padding: 0;
+    background: #FFFFFF;
+    box-shadow: 0px 0.25rem 0.5rem rgba(63, 81, 181, 0.24);
+    border: none;
+  }
+  
+  .card_header {
+    background-color: #3F51B5;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height:1.5rem; 
+    color: #FFFFFF;
+    padding: 0.45rem 0rem 0.25rem 0.5rem;
+  }
+  
+  .card_content {
+    padding: 0.5rem;
+    width: 100%;
+    height: auto; 
+    text-align: center;
+    position: relative;
+  
+    & img {
+      width: 100%;
+      height: auto;
+    }
+  
+    .camera-link {
+      cursor: pointer;
+    }
+  
+  }
+    
+  // @media screen and (max-width: 800px) {
+  //   .leftcolumn {
+  //     width: 100%;
+  //     padding: 0;
+  //   }
+  // }
+  
+  
+   .card-image {
+    width: 100%;
+    padding: 0.5rem 0.25rem 1rem 0.25rem;
+  }
+
+  .mini-window {
+    position: fixed;
+    background-color: #FFF;
+    border: 0.0625rem solid #CCC;
+    box-shadow: 0 0 0.625rem rgba(0, 0, 0, 0.3);
+    z-index: 999;
+    width: 45%;
+    overflow: auto;
+    resize: none;
+    //top: 6rem !important;
+  }
+  
+  .mini-window-header {
+    background-color: #3F51B5;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height:1.5rem; 
+    color: #FFFFFF;
+    padding: 0.45rem 0rem 0.25rem 0.5rem;
+    cursor: move;
+    position: relative;
+  }
+  
+  .close-button {
+    position: absolute;
+    top: 0.03125rem;
+    right: 0.03125rem;
+    background: none;
+    border: none;
+    border-radius: 45%;
+    color: #FFF;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  .mini-window-content {
+    padding: 0.5rem;
+    width: 100%;
+    height: auto;
+    text-align: center;
+    position: relative;
+    display: flex;
+    justify-content: center; /* Center video horizontally */
+    align-items: center; /* Center video vertically */
+    overflow: hidden; /* Hide any overflow */ /* Background for a video player effect */
+}
+
+#video {
+    width: 100%;  /* Make the video responsive */
+    height: auto; /* Maintain aspect ratio */
+    max-width: 800px; /* Optional: Set a max width for larger screens */
+    border-radius: 8px; /* Optional: Adds rounded corners to the video */
+}
+.video-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.countdown {
+  font-size: 48px;
+  font-weight: bold;
+  color: #3F51B5; /* Blue color */
+  animation: pulse 1s infinite;
+  margin: 100px auto;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+}

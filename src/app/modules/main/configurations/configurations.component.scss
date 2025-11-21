@@ -1,0 +1,145 @@
+.main {
+
+  & .tabs-buttons {
+    margin-top: 0.75rem;
+
+    & .tabs {
+        display: flex;
+        & button {
+            flex: 1;
+            background-color: #FFFFFF;
+            text-align: center;
+            color: #27251F;
+            cursor: pointer;
+            padding: 0.4375rem 0.3125rem 0.4375rem 0.3125rem;
+            //margin: 0.1875rem 0.1875rem 0 0;
+            border:none;
+            border-radius: 0.3125rem 0.3125rem 0px 0px;
+            width: 30% !important;
+            font-family: 'IBM Plex Sans';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 0.96rem;
+            padding-left: 1rem;
+          }
+
+          & .active {
+            background-color: #3F51B5;
+            color: #FFFFFF;
+          }
+    }
+}
+& table {
+  position: relative;
+  width: 100%;
+  table-layout:fixed;
+  box-shadow: 0rem 0.25rem 0.5rem rgba(63, 81, 181, 0.24);
+  border: none;
+  border-radius: 0.3125rem;
+
+  & input{
+      border: 0.125rem solid #e0e1e4;
+      height:1.5rem;
+      background-color: inherit;
+      text-align: center;
+      width: 50%;
+  }
+
+  & .iconify {
+      color: #3f51b5;
+      font-size: 1.65rem;
+    }
+
+  // & .firstcolumn {
+  //     text-align: left;
+  //     padding-left: 0.75rem; 
+  //     border-left: 1px #d9dadb solid;
+  // }
+
+      & tr {
+          background-color: #fff;
+          & .borderleft {
+          border-left: 0.0625rem white solid;
+          }
+
+          // & .centerhead {
+          // border-left: 1px white solid;
+          // text-align: center;
+          // border-bottom:1px #3F51B5 solid;
+          // }
+      }
+      
+      & tr:nth-child(even){
+          background-color: #FFFFFF;
+         // border-top: 1px solid #f0f2f5;
+          height: 3.8rem;
+          font-family: 'IBM Plex Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-size: 0.9rem;
+          line-height: 0.975rem;
+          text-align: left;
+      }
+  
+      & tr:nth-child(odd){
+          background-color: #EFF1FF;
+         // border-top: 1px solid #f0f2f5;
+          height: 3.8rem;
+          font-family: 'IBM Plex Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-size: 0.9rem;
+          line-height: 0.975rem;
+          text-align: left;
+      }
+      
+      & th {
+         // width: 7rem;
+          background-color: #3F51B5;
+          color: #FFFFFF;
+          font-family: 'IBM Plex Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-size: 0.95rem;
+          //height: 3.8rem;
+          text-align: left;
+          border: none;
+      }
+  
+  & .style-element {
+      background: #FFFFFF;
+      box-shadow: 0.25rem 0.25rem 0.5rem rgba(63, 81, 181, 0.24);
+
+      th { 
+          background-color: #3F51B5;
+          color: #FFFFFF;
+          font-family: 'IBM Plex Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-size: 0.95rem;
+          height: 3.8rem;
+          text-align: left;         
+      }
+
+  }
+
+}  
+
+}
+
+select, select:focus, select:active { 
+    outline: none; /* Remove default outline */
+    border: 0.0625rem solid gray;
+    border-radius: 0.4rem;
+}
+
+select{
+    -webkit-appearance: none; /* Remove default styling in WebKit browsers */
+    -moz-appearance: none; /* Remove default styling in Firefox */
+    appearance: none; /* Remove default styling in other browsers */
+    background:  url('dropdown-arrow-svgrepo-com.svg') no-repeat right 0.5rem center; /* Custom dropdown icon */
+    background-size: 2rem; /* Adjust size of the custom dropdown icon */
+    height: 1.732rem;
+    padding-left: 1rem;
+    padding-right: 2.5rem;
+}

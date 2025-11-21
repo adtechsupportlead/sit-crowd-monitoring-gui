@@ -1,0 +1,155 @@
+.header-trigger {
+  height: 3rem;
+  margin-top: -1rem !important;
+  padding: 0rem 1.5rem 1rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s, padding 0s;
+  color: #3F51B5; 
+}
+
+.anticon {
+  vertical-align: 0rem;
+}
+
+.trigger:hover {
+  color: #c5cae9;
+}
+
+nz-header {
+  padding: 0;
+  width: 100%;
+  z-index: 2;
+  height: 3rem;
+}
+
+.app-header {
+  position: relative;
+  height: 3rem;
+  padding: 0;
+  background: #fff;
+  box-shadow: 0 0.25rem 0.125rem -0.125rem #c5cae9;
+  display: flex;
+  justify-content: space-between;
+}
+
+.header-right {
+  margin-right: 1.2rem;
+  display: flex;
+  align-items: center;
+}
+.title {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1rem;
+  justify-content: center;
+  color: #3F51B5;
+  line-height: 3rem;
+  margin-left: 1rem;
+}
+nz-divider {
+  background-color: #ACBFD0;
+  width: 0.0625rem;
+  height: 1.75rem;
+  margin: 0rem 1rem 0rem 1rem
+}
+.ant-divider.ant-divider-vertical{
+ font-size: 0.875rem;
+}
+.bell-icon {
+  font-size: 1rem;
+  color: #ACBFD0;
+  margin-right: 0.75rem;
+  cursor: pointer;
+}
+.user-name {
+  margin-right: 0.5rem;
+  cursor: pointer;
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1rem;
+  color: #ACBFD0;
+}
+
+.notify {
+  margin-right: 1.5rem;
+  cursor: pointer;
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1rem;
+  color: #3F51B5;
+}
+
+nz-avatar {
+  cursor: pointer;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background-color: #3F51B5;
+  }
+
+
+.inner-content {
+  padding: 1.5rem;
+  background: #fff;
+  height: 100%;
+}
+
+.profile-context {
+  // width: 8rem;
+  font-size: 1.25rem;
+  padding: 0.25ren 0;
+  li {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+    display: flex;
+    padding:0.3125rem  0.75rem;
+    i {
+      margin: 0.3rem;
+    }
+    span {
+      margin: 0.3rem;
+    }
+  }
+}
+
+// @include media-breakpoint-down(sm) {
+//   .logo img {
+//     max-width: 2rem;
+//   }
+
+//   .control-item {
+//     display: none;
+//   }
+
+//   .user-action {
+//     border: none;
+//     padding: 0;
+//   }
+
+//   .active-model span {
+//     display: none;
+//   }
+
+//   .logo-container {
+//     width: auto;
+//   }
+
+//   .logo span {
+//     display: none;
+//   }
+
+//   .active-model nb-icon {
+//     margin-right: 0 !important;
+//   }
+// }
+
+// ::ng-deep .ant-dropdown {
+//   font-size: 1.25rem;
+// }
